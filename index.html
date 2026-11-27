@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emma Telford</title>
+  <meta name="description" content="Emma Telford: Global Partnerships, Consumer Intelligence & Program Delivery. Based in Copenhagen.">
+
+  <!-- ===================== HERO ANIMATION STYLES ===================== -->
+  <!-- Only the hero is styled. Everything else is left plain for you to style. -->
+  <style>
+    .hero {
+      background: ##F2F0EF;
+      color: ##F2F0EF;
+      padding: 24px 16px 48px;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    .hero-stage {
+      position: relative;
+      max-width: 960px;
+      height: 440px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    /* Each vertical: a pill-shaped image with its word on top */
+    .hero-item {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: var(--pw, 200px);
+      height: calc(var(--pw, 200px) * 1.6);
+      transform: translate(-50%, -50%) translate(var(--x, 0px), var(--y, 0px));
+      color: inherit;
+      text-decoration: none;
+    }
+    .hero-stage.is-ready .hero-item {
+      transition:
+        transform 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+        width 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+        height 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    /* SWAP IN YOUR IMAGES HERE: replace the background colour with
+       background: url('images/understand.jpg') center / cover;
+       --pill-ink is the colour of the word where it crosses the image */
+    .hero-pill {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--pill-bg);
+    }
+    .hero-item[data-word="Understand"] { --pill-bg: #1f2a44; --pill-ink: #e9dfc8; }
+    .hero-item[data-word="Connect"]    { --pill-bg: #b5523b; --pill-ink: #f6e7d8; }
+    .hero-item[data-word="Deliver"]    { --pill-bg: #2f4a3a; --pill-ink: #e3eadf; }
+
+    /* The word is drawn twice: dark outside the pill, light inside it */
+    .hero-word {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      font-size: calc(var(--pw, 200px) * 0.19);
+      letter-spacing: 0.02em;
+      line-height: 1;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+    .hero-stage.is-ready .hero-word { transition: font-size 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
+    .hero-word--outer { color: #111; }
+    .hero-word--inner { color: var(--pill-ink); }
+
+    /* Letters fade in one after another */
+    .hero-word span {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(0.35em);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      transition-delay: calc(var(--i) * 35ms);
+    }
+    .hero-item.is-on .hero-word span { opacity: 1; transform: none; }
+
+    /* Small numbers under each pill and arrows between columns, shown after the split */
+    .hero-fig,
+    .hero-arrow {
+      position: absolute;
+      color: #888;
+      opacity: 0;
+      transition: opacity 0.5s ease 0.6s;
+    }
+    .hero-fig {
+      left: 50%;
+      top: calc(100% + 12px);
+      transform: translateX(-50%);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+    }
+    .hero-arrow {
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) translateX(var(--x, 0px));
+      font-size: 20px;
+    }
+    .hero.is-split .hero-fig,
+    .hero.is-split .hero-arrow { opacity: 1; }
+
+    /* Headlines under each column */
+    .hero-captions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 960px;
+      margin: 8px auto 0;
+      padding: 0;
+      list-style: none;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.6s ease 0.5s, transform 0.6s ease 0.5s;
+    }
+    .hero.is-split .hero-captions { opacity: 1; transform: none; }
+    .hero-captions a { color: inherit; text-decoration: none; }
+    .hero-captions strong { display: block; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; }
+    .hero-captions span { font-size: 15px; line-height: 1.4; }
+
+    @media (max-width: 600px) {
+      .hero-arrow { display: none; }
+      .hero-captions { grid-template-columns: 1fr; gap: 20px; margin-top: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== HEADER / NAV ===================== -->
+  <header>
+    <h1>Emma Telford</h1>
+    <p>Consumer insights, partnerships and program delivery. Based in Copenhagen.</p>
+
+    <nav>
+      <a href="#about">About</a>
+      <a href="#how-i-help">How I can help</a>
+      <a href="#community">Community</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ===================== HERO ANIMATION ===================== -->
+  <!-- Cycles Understand > Connect > Deliver in one pill, then splits into three columns.
+       Each pill and headline opens its dropdown in "How I can help". -->
+  <section class="hero" id="hero" aria-label="Understand, Connect, Deliver">
+    <div class="hero-stage" id="heroStage">
+      <a class="hero-item" href="#understand" data-word="Understand" aria-label="Understand: turning customer data into decisions leadership can act on">
+        <span class="hero-word hero-word--outer" aria-hidden="true"></span>
+        <span class="hero-pill"><span class="hero-word hero-word--inner" aria-hidden="true"></span></span>
+        <span class="hero-fig" aria-hidden="true">01</span>
+      </a>
+      <a class="hero-item" href="#connect" data-word="Connect" aria-label="Connect: building partnerships that grow past the first project">
+        <span class="hero-word hero-word--outer" aria-hidden="true"></span>
+        <span class="hero-pill"><span class="hero-word hero-word--inner" aria-hidden="true"></span></span>
+        <span class="hero-fig" aria-hidden="true">02</span>
+      </a>
+      <a class="hero-item" href="#deliver" data-word="Deliver" aria-label="Deliver: running complex programs across many stakeholders">
+        <span class="hero-word hero-word--outer" aria-hidden="true"></span>
+        <span class="hero-pill"><span class="hero-word hero-word--inner" aria-hidden="true"></span></span>
+        <span class="hero-fig" aria-hidden="true">03</span>
+      </a>
+      <span class="hero-arrow" aria-hidden="true">&rarr;</span>
+      <span class="hero-arrow" aria-hidden="true">&rarr;</span>
+    </div>
+
+    <ol class="hero-captions">
+      <li><a href="#understand"><strong>Understand</strong><span>Turning customer data into decisions leadership can act on</span></a></li>
+      <li><a href="#connect"><strong>Connect</strong><span>Building partnerships that grow past the first project</span></a></li>
+      <li><a href="#deliver"><strong>Deliver</strong><span>Running complex programs across many stakeholders</span></a></li>
+    </ol>
+  </section>
+
+  <main>
+
+    <!-- ===================== INTRO NOTE ===================== -->
+    <section id="intro">
+      <p>My CV focuses on the roles most relevant to each position. This page shows the full range of my work and how the pieces fit together.</p>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about">
+      <h2>About</h2>
+
+      <p>I'm a Canadian commerce graduate (University of Victoria and the Norwegian School of Economics) with experience across consumer research, client partnerships and executive programs. Most recently, I ran an executive hospitality program for a sponsor at the FIFA World Cup 2026. Before that, I spent two years at a Vancouver brand studio building research that clients used to make strategic decisions.</p>
+
+      <p>I've usually worked in small teams where the job description was a starting point, not a boundary. I like moving between research, relationships and delivery, and I work best when each one feeds the next.</p>
+
+      <p>Outside work, I ski, practice yoga and volunteer weekly in Copenhagen. I'm learning Danish.</p>
+    </section>
+
+    <!-- ===================== AVAILABILITY ===================== -->
+    <section id="availability">
+      <h2>Availability</h2>
+      <p><strong>Available from January 4, 2027.</strong></p>
+      <p>I'm in Denmark on a working holiday visa, so you can bring me on for a trial hire without any work permit paperwork. If it's a good fit, we can look at a longer-term work permit together.</p>
+    </section>
+
+    <!-- ===================== HOW I CAN HELP ===================== -->
+    <section id="how-i-help">
+      <h2>How I can help</h2>
+
+      <p>Good decisions start with understanding customers. That understanding builds stronger partnerships, and strong partnerships need programs that deliver. I work across all three.</p>
+
+      <!-- ---------- VERTICAL 1: UNDERSTAND ---------- -->
+      <details id="understand">
+        <summary>
+          <h3>Understand: Turning customer data into decisions leadership can act on</h3>
+        </summary>
+
+        <h4>What I bring</h4>
+        <p>I design and run research, from surveys and segmentation to brand health tracking, and turn the results into clear priorities. I'm comfortable working with large datasets and presenting findings to senior leadership.</p>
+
+        <h4>Proof</h4>
+        <p>For Prospera, a BC credit union, I built a segmentation model from 70,000+ data points across 9 member cohorts. VPs and the C-suite used it in a working session to prioritize 35 best practices, and the work now supports their merger planning. I also built the structure and metrics of a brand health study that White Spot now uses as its benchmark.</p>
+
+        <!-- FUTURE: full case study (context / what I did / outcome) goes here -->
+
+        <h4>What this could look like for you</h4>
+        <ul>
+          <li>A lean customer survey and segmentation, so product and marketing know who they're building and selling for</li>
+          <li>Recurring brand or customer tracking that gives every campaign a benchmark</li>
+          <li>Research turned into a short list of priorities, not a long report</li>
+        </ul>
+      </details>
+
+      <!-- ---------- VERTICAL 2: CONNECT ---------- -->
+      <details id="connect">
+        <summary>
+          <h3>Connect: Building partnerships that grow past the first project</h3>
+        </summary>
+
+        <h4>What I bring</h4>
+        <p>I build trust with senior clients and partners, scope work that fits their goals and budget, and keep the relationship going after delivery. I've also built the personas, messaging and pipelines that bring new clients in.</p>
+
+        <h4>Proof</h4>
+        <p>At PS&amp;Co Brand Studio, White Spot's VP of Marketing worked with me directly, and the account grew into a recurring brand health study plus yearly campaign research. I scoped and priced projects from $12,000 to $90,000 CAD. At KindCo Consulting, I built the acquisition pipelines and messaging that helped a leadership workshop become the core of the business.</p>
+
+        <!-- FUTURE: full case study (context / what I did / outcome) goes here -->
+
+        <h4>What this could look like for you</h4>
+        <ul>
+          <li>Clear scoping and pricing, so partners know exactly what they're getting</li>
+          <li>Account plans that turn one-off projects into recurring work</li>
+          <li>Customer personas and outreach flows that make new business conversations easier</li>
+        </ul>
+      </details>
+
+      <!-- ---------- VERTICAL 3: DELIVER ---------- -->
+      <details id="deliver">
+        <summary>
+          <h3>Deliver: Running complex programs across many stakeholders</h3>
+        </summary>
+
+        <h4>What I bring</h4>
+        <p>I plan and run programs with many moving parts, across organizations, cultures and locations, and I report on what they achieved. When plans change, I gather the full picture quickly and make the call.</p>
+
+        <h4>Proof</h4>
+        <p>At the FIFA World Cup 2026, I ran a million-dollar sponsorship hospitality program for VP and CEO-level guests across 22 matches in 7 host cities. I coordinated with FIFA to keep all programming within sponsorship guidelines, managed 500+ tickets, transport and hotels, and built the budget dashboards and final impact report. Planning started late, so I delivered on tight timelines with fewer options.</p>
+
+        <!-- FUTURE: full case study (context / what I did / outcome) goes here -->
+
+        <h4>What this could look like for you</h4>
+        <ul>
+          <li>One owner for programs that span several teams or partners</li>
+          <li>Simple dashboards that track budget and progress as you go</li>
+          <li>An impact report at the end, so you know what the program delivered</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- FUTURE: Full experience timeline section goes here (roles + the insight each adds beyond LinkedIn) -->
+
+    <!-- ===================== COMMUNITY ===================== -->
+    <section id="community">
+      <h2>Community</h2>
+      <p>[One line on why community work matters to you]</p>
+
+      <article>
+        <h3>[Role], [Organization]</h3>
+        <p>[Location] | [Dates]</p>
+        <p>[One or two sentences on what you do and why]</p>
+      </article>
+
+      <article>
+        <h3>[Role], [Organization]</h3>
+        <p>[Location] | [Dates]</p>
+        <p>[One or two sentences on what you do and why]</p>
+      </article>
+
+      <article>
+        <h3>[Role], [Organization]</h3>
+        <p>[Location] | [Dates]</p>
+        <p>[One or two sentences on what you do and why]</p>
+      </article>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:emmaetelford@gmail.com">emmaetelford@gmail.com</a></p>
+      <p>Phone: <a href="tel:+4591730930">+45 91 73 09 30</a></p>
+      <p>LinkedIn: <a href="https://linkedin.com/in/emma-telford" target="_blank" rel="noopener">linkedin.com/in/emma-telford</a></p>
+      <p><a href="[CV-FILE.pdf]" download>Download my CV</a></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Emma Telford</p>
+  </footer>
+
+  <!-- Opens the matching dropdown when a hero pill or headline is clicked -->
+  <script>
+    document.querySelectorAll('.hero-item, .hero-captions a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        var target = document.querySelector(link.getAttribute('href'));
+        if (target) target.open = true;
+      });
+    });
+  </script>
+
+  <!-- Hero animation -->
+  <script>
+    (function () {
+      var hero = document.getElementById('hero');
+      var stage = document.getElementById('heroStage');
+      var items = Array.prototype.slice.call(stage.querySelectorAll('.hero-item'));
+      var arrows = stage.querySelectorAll('.hero-arrow');
+
+      var STEP_MS = 1800; // how long each word shows before the next one
+      var SPLIT = items.length; // phase number for the three-column layout
+      var phase = 0;
+
+      // Split each word into letters so they can fade in one by one
+      items.forEach(function (item) {
+        var word = item.getAttribute('data-word');
+        item.querySelectorAll('.hero-word').forEach(function (el) {
+          word.split('').forEach(function (ch, i) {
+            var s = document.createElement('span');
+            s.textContent = ch;
+            s.style.setProperty('--i', i);
+            el.appendChild(s);
+          });
+        });
+      });
+
+      function layout() {
+        var W = stage.clientWidth;
+        var col = W / 3;
+        var bigW = Math.min(220, W * 0.45);     // pill width while cycling
+        var smallW = Math.min(180, col * 0.72); // pill width in columns
+        var H = bigW * 1.6 + 80;                // stage height
+
+        stage.style.height = H + 'px';
+        stage.style.setProperty('--pw', (phase === SPLIT ? smallW : bigW) + 'px');
+
+        items.forEach(function (item, i) {
+          var x = 0, y = 0, on;
+          if (phase === SPLIT) {
+            x = (i - 1) * col;
+            on = true;
+          } else {
+            y = (i - phase) * H; // earlier words above, later words below
+            on = i === phase;
+          }
+          item.style.setProperty('--x', x + 'px');
+          item.style.setProperty('--y', y + 'px');
+          item.classList.toggle('is-on', on);
+        });
+
+        arrows[0].style.setProperty('--x', (-col / 2) + 'px');
+        arrows[1].style.setProperty('--x', (col / 2) + 'px');
+        hero.classList.toggle('is-split', phase === SPLIT);
+      }
+
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reduceMotion) {
+        phase = SPLIT;
+        layout();
+      } else {
+        // Place everything without animating, then turn transitions on
+        layout();
+        items[0].classList.remove('is-on');
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            stage.classList.add('is-ready');
+            items[0].classList.add('is-on');
+          });
+        });
+
+        var timer = setInterval(function () {
+          phase++;
+          layout();
+          if (phase === SPLIT) clearInterval(timer);
+        }, STEP_MS);
+      }
+
+      window.addEventListener('resize', layout);
+    })();
+  </script>
+
+</body>
+</html>
