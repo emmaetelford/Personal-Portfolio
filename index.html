@@ -20,8 +20,6 @@
       --ink-soft: #555668; /* numbers and secondary text */
       --font: "DM Sans", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
     }
-    html { scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body {
       margin: 0;
       background: var(--bg);
@@ -31,202 +29,141 @@
     }
     header, main, footer { padding-left: 16px; padding-right: 16px; }
 
-    header { padding-top: 32px; }
-
-    /* ---------- FULL-SCREEN INTRO ---------- */
-    /* Always exactly the size of the browser window */
-    .hero {
-      position: relative;
-      height: 100vh;
-      height: 100svh;
-      background: var(--bg);
-      color: var(--ink);
-      overflow: hidden;
-      --ease: cubic-bezier(0.65, 0, 0.35, 1);
-      --move: 1s; --fade: 0.4s; --stagger: 35ms;   /* normal speed */
-    }
-    .hero.is-fast { --move: 0.5s; --fade: 0.2s; --stagger: 12ms; } /* after the visitor scrolls */
-    .hero.is-split { --move: 1.3s; }                                 /* the zoom out */
-
-    .hero-stage {
-      position: relative;
-      max-width: 1200px;
-      height: 100%;
-      margin: 0 auto;
-    }
-
-    /* "Emma Telford." appears top left after the zoom out, matching the CV */
-    .hero-title {
-      position: absolute;
-      left: 24px;
-      top: 28px;
-      margin: 0;
-      font-size: clamp(44px, 6.5vw, 84px);
+    /* "Emma Telford." heading, matching the CV */
+    header h1 {
+      margin: 32px 0 8px;
+      font-size: clamp(44px, 7vw, 80px);
       font-weight: 700;
       line-height: 1;
       letter-spacing: -0.045em;
-      opacity: 0;
-      transform: translateY(-10px);
-      transition: opacity 0.7s ease 0.6s, transform 0.7s ease 0.6s;
     }
-    .hero.is-split .hero-title { opacity: 1; transform: none; }
 
-    /* Each vertical: a photo shape with its word on top */
+    /* ---------- HERO ---------- */
+    .hero {
+      background: var(--bg);
+      color: var(--ink);
+      padding: 16px 16px 48px;
+      overflow: hidden;
+    }
+    .hero-stage.is-ready { transition: height 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
+    .hero-stage {
+      position: relative;
+      max-width: 1000px;
+      height: 470px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    /* Each vertical: an oval photo with its word on top */
     .hero-item {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: var(--pw);
-      height: var(--ph);
+      width: var(--pw, 240px);
+      height: calc(var(--pw, 240px) * 1.49);
       transform: translate(-50%, -50%) translate(var(--x, 0px), var(--y, 0px));
       color: inherit;
       text-decoration: none;
     }
-    .hero-item:nth-of-type(1) { z-index: 1; }
-    .hero-item:nth-of-type(2) { z-index: 2; }
-    .hero-item:nth-of-type(3) { z-index: 3; }
     .hero-stage.is-ready .hero-item {
-      transition: transform var(--move) var(--ease), width var(--move) var(--ease), height var(--move) var(--ease);
+      transition:
+        transform 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+        width 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+        height 0.9s cubic-bezier(0.65, 0, 0.35, 1);
     }
-    .hero-item.no-move { transition: none !important; }
 
-    /* The shape: straight sides with rounded top and bottom, as in the style guide.
-       PHOTOS: change the file or the focal point (--pill-pos) below. */
+    /* PHOTOS: change the file or the focal point (--pill-pos) here */
     .hero-pill {
       position: absolute;
       inset: 0;
-      border-radius: calc(var(--pw) * 0.5) / calc(var(--pw) * 0.48);
+      border-radius: 50%;
       overflow: hidden;
       background: #d9dbe6 var(--pill-img) var(--pill-pos, center) / cover no-repeat;
     }
-    .hero-stage.is-ready .hero-pill { transition: border-radius var(--move) var(--ease); }
     .hero-item[data-word="Understand"] { --pill-img: url("images/understand.jpg"); --pill-pos: 45% 50%; }
     .hero-item[data-word="Connect"]    { --pill-img: url("images/connect.jpg");    --pill-pos: 50% 35%; }
     .hero-item[data-word="Deliver"]    { --pill-img: url("images/deliver.jpg");    --pill-pos: 43% 50%; }
 
-    /* The word is drawn twice: dark where it runs off the photo, white where it crosses it */
+    /* The word is drawn twice: dark outside the oval, white inside it */
     .hero-word {
       position: absolute;
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
       white-space: nowrap;
-      font-size: var(--fs);
+      font-size: calc(var(--pw, 240px) * 0.15);
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
       line-height: 1;
       text-transform: uppercase;
       pointer-events: none;
     }
-    .hero-stage.is-ready .hero-word { transition: font-size var(--move) var(--ease); }
+    .hero-stage.is-ready .hero-word { transition: font-size 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
     .hero-word--outer { color: var(--ink); }
-    .hero-word--inner {
-      color: rgba(255, 255, 255, 0.94);
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 18px rgba(0, 0, 0, 0.25);
-    }
+    .hero-word--inner { color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45); }
 
     /* Letters fade in one after another */
     .hero-word span {
       display: inline-block;
       opacity: 0;
-      transform: translateY(0.3em);
-      transition: opacity var(--fade) ease, transform var(--fade) ease;
-      transition-delay: calc(var(--i) * var(--stagger));
+      transform: translateY(0.35em);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      transition-delay: calc(var(--i) * 35ms);
     }
     .hero-item.is-on .hero-word span { opacity: 1; transform: none; }
-    /* During the zoom out, the other two words wait until their shapes have fanned out */
-    .hero.is-split .hero-word span { transition-delay: calc(0.8s + var(--i) * var(--stagger)); }
 
-    /* Numbers and headlines under each column, shown after the zoom out */
+    /* Numbers and headlines under each column, shown after the split */
     .hero-captions {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: var(--cap-top, 70%);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      margin: 0;
+      max-width: 1000px;
+      margin: 0 auto;
       padding: 0;
       list-style: none;
       text-align: center;
       opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.7s ease 0.8s, transform 0.7s ease 0.8s;
-      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.6s ease 0.5s, transform 0.6s ease 0.5s;
     }
-    .hero.is-split .hero-captions { opacity: 1; transform: none; pointer-events: auto; }
+    .hero.is-split .hero-captions { opacity: 1; transform: none; }
     .hero-captions li { padding: 0 12px; }
     .hero-captions a { color: inherit; text-decoration: none; display: block; }
     .hero-num {
       display: block;
       margin-bottom: 8px;
       color: var(--ink-soft);
-      font-size: 28px;
+      font-size: 24px;
       font-weight: 700;
     }
-    .hero-text { display: block; max-width: 16em; margin: 0 auto; font-size: 18px; line-height: 1.4; }
-
-    /* Frosted glass bar at the bottom: progress while cycling, scroll hint after */
-    .hero-glass {
-      position: absolute;
-      left: 50%;
-      bottom: 22px;
-      z-index: 10;
-      transform: translateX(-50%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 190px;
-      height: 46px;
-      padding: 0 20px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      box-shadow: 0 8px 30px rgba(17, 17, 17, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-      -webkit-backdrop-filter: blur(18px) saturate(1.5);
-      backdrop-filter: blur(18px) saturate(1.5);
-      color: var(--ink);
-      font-size: 13px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .hero-progress,
-    .hero-hint { display: flex; align-items: center; gap: 12px; transition: opacity 0.4s ease; }
-    .hero-hint { position: absolute; inset: 0; justify-content: center; gap: 8px; color: inherit; text-decoration: none; opacity: 0; pointer-events: none; }
-    .hero.is-split .hero-progress { opacity: 0; }
-    .hero.is-split .hero-hint { opacity: 1; pointer-events: auto; transition-delay: 1s; }
-    .hero-count { font-variant-numeric: tabular-nums; font-weight: 500; }
-    .hero-bars { display: flex; gap: 5px; }
-    .hero-bars i { display: block; width: 22px; height: 3px; border-radius: 2px; background: rgba(17, 17, 17, 0.2); transition: background 0.4s ease; }
-    .hero-bars i.is-on { background: var(--ink); }
-    .hero-hint-arrow { font-size: 18px; line-height: 1; animation: hint-bob 1.8s ease-in-out infinite; }
-    @keyframes hint-bob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(4px); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .hero-hint-arrow { animation: none; }
-    }
+    .hero-text { display: block; max-width: 17em; margin: 0 auto; font-size: 17px; line-height: 1.4; }
 
     @media (max-width: 600px) {
-      .hero-title { left: 16px; top: 20px; }
       .hero-captions li { padding: 0 4px; }
       .hero-num { font-size: 18px; margin-bottom: 4px; }
       .hero-text { font-size: 13px; }
-      .hero-glass { bottom: 16px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ===================== FULL-SCREEN INTRO ===================== -->
-  <!-- Fills the browser window. Cycles Understand > Connect > Deliver in one large shape, then zooms
-       out to the three-column layout. Scrolling during the animation speeds it up. Each shape and
-       headline opens its dropdown in "How I can help". -->
-  <section class="hero" id="hero" aria-label="Introduction">
-    <div class="hero-stage" id="heroStage">
-      <h1 class="hero-title">Emma Telford.</h1>
+  <!-- ===================== HEADER / NAV ===================== -->
+  <header>
+    <h1>Emma Telford.</h1>
+    <p>Global Partnerships, Consumer Intelligence & Program Delivery. Based in Copenhagen.</p>
 
+    <nav>
+      <a href="#about">About</a>
+      <a href="#how-i-help">How I can help</a>
+      <a href="#community">Community</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ===================== HERO ANIMATION ===================== -->
+  <!-- Cycles Understand > Connect > Deliver in one oval, then splits into three columns.
+       Each oval and headline opens its dropdown in "How I can help". -->
+  <section class="hero" id="hero" aria-label="Understand, Connect, Deliver">
+    <div class="hero-stage" id="heroStage">
       <a class="hero-item" href="#understand" data-word="Understand" aria-label="Understand: turning customer data into decisions leadership can act on">
         <span class="hero-word hero-word--outer" aria-hidden="true"></span>
         <span class="hero-pill"><span class="hero-word hero-word--inner" aria-hidden="true"></span></span>
@@ -239,35 +176,14 @@
         <span class="hero-word hero-word--outer" aria-hidden="true"></span>
         <span class="hero-pill"><span class="hero-word hero-word--inner" aria-hidden="true"></span></span>
       </a>
-
-      <ol class="hero-captions">
-        <li><a href="#understand"><span class="hero-num">1.</span><span class="hero-text">Turning customer data into decisions leadership can act on</span></a></li>
-        <li><a href="#connect"><span class="hero-num">2.</span><span class="hero-text">Building partnerships that grow past the first project</span></a></li>
-        <li><a href="#deliver"><span class="hero-num">3.</span><span class="hero-text">Running complex programs across many stakeholders</span></a></li>
-      </ol>
     </div>
 
-    <div class="hero-glass">
-      <div class="hero-progress" aria-hidden="true">
-        <span class="hero-count"><span id="heroCount">01</span> / 03</span>
-        <span class="hero-bars"><i class="is-on"></i><i></i><i></i></span>
-      </div>
-      <a class="hero-hint" href="#site-header" aria-label="Scroll to the rest of the page">Scroll<span class="hero-hint-arrow" aria-hidden="true">&darr;</span></a>
-    </div>
+    <ol class="hero-captions">
+      <li><a href="#understand"><span class="hero-num">1.</span><span class="hero-text">Turning customer data into decisions leadership can act on</span></a></li>
+      <li><a href="#connect"><span class="hero-num">2.</span><span class="hero-text">Building partnerships that grow past the first project</span></a></li>
+      <li><a href="#deliver"><span class="hero-num">3.</span><span class="hero-text">Running complex programs across many stakeholders</span></a></li>
+    </ol>
   </section>
-
-  <!-- ===================== HEADER / NAV ===================== -->
-  <header id="site-header">
-    <p>Global Partnerships, Consumer Intelligence & Program Delivery. Based in Copenhagen.</p>
-
-    <nav>
-      <a href="#about">About</a>
-      <a href="#how-i-help">How I can help</a>
-      <a href="#community">Community</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
 
   <main>
 
@@ -418,24 +334,16 @@
     });
   </script>
 
-  <!-- Full-screen intro animation -->
+  <!-- Hero animation -->
   <script>
     (function () {
       var hero = document.getElementById('hero');
       var stage = document.getElementById('heroStage');
-      var title = stage.querySelector('.hero-title');
-      var captions = stage.querySelector('.hero-captions');
-      var count = document.getElementById('heroCount');
-      var bars = hero.querySelectorAll('.hero-bars i');
       var items = Array.prototype.slice.call(stage.querySelectorAll('.hero-item'));
 
-      var STEP_MS = 2000; // how long each word shows at normal speed
-      var FAST_MS = 800;  // how long each word shows once the visitor scrolls
-      var SPLIT = items.length; // phase number for the zoomed-out layout
+      var STEP_MS = 1800; // how long each word shows before the next one
+      var SPLIT = items.length; // phase number for the three-column layout
       var phase = 0;
-      var timer = null;
-      var lastAdvance = 0;
-      var ratio = 6.6; // width of "UNDERSTAND" divided by its font size, measured below
 
       // Split each word into letters so they can fade in one by one
       items.forEach(function (item) {
@@ -450,46 +358,21 @@
         });
       });
 
-      // Measure the longest word so the text can be sized to the screen
-      function measure() {
-        var probe = items[0].querySelector('.hero-word--outer');
-        var fs = parseFloat(getComputedStyle(probe).fontSize);
-        if (fs && probe.offsetWidth) ratio = probe.offsetWidth / fs;
-      }
-
       function layout() {
         var W = stage.clientWidth;
-        var H = stage.clientHeight;
         var col = W / 3;
-        var split = phase === SPLIT;
+        var bigW = Math.min(260, W * 0.5);                          // oval width while cycling
+        var smallW = Math.min(230, col * (W < 600 ? 0.82 : 0.65));  // oval width in columns
+        var H = bigW * 1.49 + 60;                                    // stage height
 
-        // Large shape while cycling: runs from the top of the screen to the bottom
-        var bigH = H - 48;
-        var bigW = Math.min(bigH / 1.49, W * 0.62);
-        // Oversized word, wider than the shape, like the inspiration
-        var bigFs = Math.min(bigW * 1.45, W * 0.92) / ratio;
-
-        // Zoomed-out layout: fit the title, shapes, captions and glass bar on one screen
-        var top = title.offsetTop + title.offsetHeight + 24;
-        var bottom = 90;
-        var capH = captions.offsetHeight;
-        var gap = 14;
-        var smallW = Math.min(300, col * (W < 600 ? 0.84 : 0.66), (H - top - bottom - capH - gap) / 1.49);
-        var smallH = smallW * 1.49;
-        var smallFs = (smallW * 0.94) / ratio; // word fits inside the shape
-        var groupTop = top + (H - top - bottom - (smallH + gap + capH)) / 2;
-        var splitY = groupTop + smallH / 2 - H / 2;
-
-        stage.style.setProperty('--pw', (split ? smallW : bigW) + 'px');
-        stage.style.setProperty('--ph', (split ? smallH : bigH) + 'px');
-        stage.style.setProperty('--fs', (split ? smallFs : bigFs) + 'px');
-        stage.style.setProperty('--cap-top', (groupTop + smallH + gap) + 'px');
+        // the stage shrinks to fit the smaller ovals once they split into columns
+        stage.style.height = (phase === SPLIT ? smallW * 1.49 + 16 : H) + 'px';
+        stage.style.setProperty('--pw', (phase === SPLIT ? smallW : bigW) + 'px');
 
         items.forEach(function (item, i) {
           var x = 0, y = 0, on;
-          if (split) {
+          if (phase === SPLIT) {
             x = (i - 1) * col;
-            y = splitY;
             on = true;
           } else {
             y = (i - phase) * H; // earlier words above, later words below
@@ -500,71 +383,11 @@
           item.classList.toggle('is-on', on);
         });
 
-        if (!split) {
-          count.textContent = '0' + (phase + 1);
-          bars.forEach(function (b, i) { b.classList.toggle('is-on', i <= phase); });
-        }
-        hero.classList.toggle('is-split', split);
+        hero.classList.toggle('is-split', phase === SPLIT);
       }
-
-      // Zoom out: tuck the earlier shapes behind the current one, then fan all three out
-      function zoomOut() {
-        items.forEach(function (item, i) {
-          if (i === SPLIT - 1) return;
-          item.classList.add('no-move');
-          item.style.setProperty('--y', '0px');
-        });
-        void stage.offsetWidth; // apply the tuck instantly
-        items.forEach(function (item) { item.classList.remove('no-move'); });
-        phase = SPLIT;
-        layout();
-      }
-
-      function animating() { return phase < SPLIT; }
-
-      function next() {
-        if (!animating()) return;
-        if (phase === SPLIT - 1) { clearInterval(timer); zoomOut(); return; }
-        phase++;
-        layout();
-      }
-
-      function start(ms) {
-        clearInterval(timer);
-        timer = setInterval(next, ms);
-      }
-
-      // Scrolling during the intro speeds it up instead of moving the page
-      function speedUp() {
-        var now = Date.now();
-        if (now - lastAdvance < 400) return; // one step per scroll gesture
-        lastAdvance = now;
-        hero.classList.add('is-fast');
-        next();
-        if (animating()) start(FAST_MS);
-      }
-      function atTop() { return window.scrollY < 10; }
-
-      window.addEventListener('wheel', function (e) {
-        if (animating() && atTop() && e.deltaY > 0) { e.preventDefault(); speedUp(); }
-      }, { passive: false });
-
-      var touchY = null;
-      window.addEventListener('touchstart', function (e) { touchY = e.touches[0].clientY; }, { passive: true });
-      window.addEventListener('touchmove', function (e) {
-        if (!animating() || !atTop() || touchY === null) return;
-        e.preventDefault();
-        if (touchY - e.touches[0].clientY > 30) { touchY = e.touches[0].clientY; speedUp(); }
-      }, { passive: false });
-
-      window.addEventListener('keydown', function (e) {
-        var keys = [' ', 'Spacebar', 'PageDown', 'ArrowDown'];
-        if (animating() && atTop() && keys.indexOf(e.key) !== -1) { e.preventDefault(); speedUp(); }
-      });
 
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      measure();
       if (reduceMotion) {
         phase = SPLIT;
         layout();
@@ -578,11 +401,14 @@
             items[0].classList.add('is-on');
           });
         });
-        start(STEP_MS);
+
+        var timer = setInterval(function () {
+          phase++;
+          layout();
+          if (phase === SPLIT) clearInterval(timer);
+        }, STEP_MS);
       }
 
-      // Re-measure once the font has loaded, and keep the layout right when the window changes
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); layout(); });
       window.addEventListener('resize', layout);
     })();
   </script>
