@@ -207,7 +207,7 @@
       50% { transform: translateY(3px); }
     }
 
-    /* ===================== HOW I WORK (dark) ===================== */
+    /* ===================== WHAT I DO (dark) ===================== */
     .help-intro { max-width: 40em; margin: 0 0 clamp(40px, 6vh, 64px); font-size: 19px; color: var(--paper-soft); }
 
     /* ---------- Part 1: the three stages, pinned while the white line fills ---------- */
@@ -455,6 +455,28 @@
     .fact-label { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
     .fact-value { font-size: 16px; font-weight: 600; }
 
+    /* ===================== SELECTED WORK (cream) ===================== */
+    .work-intro { max-width: 36em; margin: 0 0 48px; font-size: 18px; color: var(--ink-soft); }
+    .work-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 360px;
+      padding: 32px;
+      border-radius: 18px;
+      background: var(--night);
+      color: var(--paper);
+      text-decoration: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .work-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(22, 19, 21, 0.25); }
+    .work-num { font-family: var(--serif); font-style: italic; font-size: 40px; line-height: 1; color: var(--berry-bright); }
+    .work-tag { margin: auto 0 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--paper-soft); }
+    .work-title { margin: 0 0 12px; font-size: 22px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+    .work-text { margin: 0 0 24px; font-size: 15px; color: var(--paper-soft); }
+    .work-more { font-size: 14px; font-weight: 600; color: var(--paper); }
+    .work-card:hover .work-more { color: var(--berry-bright); }
+
     /* ===================== PEOPLE (stone) ===================== */
     .community-intro { max-width: 36em; margin: 0 0 48px; font-size: 18px; color: var(--ink-soft); }
     .community-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
@@ -502,6 +524,8 @@
       }
       .about-grid { grid-template-columns: 1fr; }
       .community-list { grid-template-columns: 1fr; }
+      .work-list { grid-template-columns: 1fr; }
+      .work-card { min-height: 300px; }
       .for-you ul { grid-template-columns: 1fr; gap: 12px; }
       .contact-links { grid-template-columns: 1fr 1fr; }
     }
@@ -535,7 +559,8 @@
       <a class="logo" href="#top">Emma Telford.</a>
       <nav class="nav glass" aria-label="Main">
         <a href="#about">About</a>
-        <a href="#how-i-work">How I work</a>
+        <a href="#what-i-do">What I do</a>
+        <a href="#selected-work">Work</a>
         <a href="#people">People</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -578,17 +603,17 @@
       </div>
     </section>
 
-    <!-- ===================== HOW I WORK (dark) ===================== -->
-    <!-- Part 1: the screen holds still while a white line fills downward and the three stages appear.
-         Part 2: the page carries on into the case studies for each stage.
-         The story: Understand (before the work), Connect (during), Deliver (the result). -->
-    <section class="band--night dark" id="how-i-work">
+    <!-- ===================== WHAT I DO (dark) ===================== -->
+    <!-- Part 1: the screen holds still while a white line fills downward and the three areas appear.
+         Part 2: the page carries on into short case studies for each area.
+         Client names are anonymized throughout. -->
+    <section class="band--night dark" id="what-i-do">
       <div class="stages" id="stages">
         <div class="stages-pin">
           <div class="wrap">
-            <p class="eyebrow">How I work</p>
-            <h2 class="section-title">Each stage builds on the <span class="accent berry">last</span>.</h2>
-            <p class="help-intro">Understand what's needed, connect the people who make it happen, and deliver work that's ready to use.</p>
+            <p class="eyebrow">What I do</p>
+            <h2 class="section-title">Research, relationships and <span class="accent berry">results</span>.</h2>
+            <p class="help-intro">Most of my roles have covered all three. Understanding customers shapes the relationships, and strong relationships make the work land.</p>
 
             <div class="stages-grid">
               <div class="rail" aria-hidden="true">
@@ -599,9 +624,9 @@
                 <span class="rail-dot"></span>
               </div>
               <ol class="stage-list">
-                <li class="stage"><a href="#understand"><span class="stage-row"><span class="stage-num">01</span><span class="stage-name">Understand</span></span><span class="stage-line accent">Getting clear on needs and outcomes before the work starts.</span></a></li>
-                <li class="stage"><a href="#connect"><span class="stage-row"><span class="stage-num">02</span><span class="stage-name">Connect</span></span><span class="stage-line accent">Keeping everyone involved aligned and invested.</span></a></li>
-                <li class="stage"><a href="#deliver"><span class="stage-row"><span class="stage-num">03</span><span class="stage-name">Deliver</span></span><span class="stage-line accent">Work that's ready to use, whatever form it takes.</span></a></li>
+                <li class="stage"><a href="#understand"><span class="stage-row"><span class="stage-num">01</span><span class="stage-name">Understand</span></span><span class="stage-line accent">Research and insights, from segmentation models to brand tracking.</span></a></li>
+                <li class="stage"><a href="#connect"><span class="stage-row"><span class="stage-num">02</span><span class="stage-name">Connect</span></span><span class="stage-line accent">Client and partner relationships, from VP-level accounts to bookings in 200 countries.</span></a></li>
+                <li class="stage"><a href="#deliver"><span class="stage-row"><span class="stage-num">03</span><span class="stage-name">Deliver</span></span><span class="stage-line accent">Work at full scale, from executive sessions to a 22-match World Cup program.</span></a></li>
               </ol>
             </div>
           </div>
@@ -612,13 +637,13 @@
       <div class="wrap details">
           <div class="verticals">
 
-            <!-- ---------- STAGE 1: UNDERSTAND ---------- -->
+            <!-- ---------- AREA 1: UNDERSTAND ---------- -->
             <!-- To add a case: copy one <li class="case"> block inside the slider and edit it.
                  The "1 / 3" counter updates itself. The big stat line is optional. -->
             <article class="vertical" id="understand">
               <div class="v-head"><span class="v-num">01</span><h3 class="v-name">Understand</h3></div>
-              <p class="v-line accent">Getting clear on needs and outcomes before the work starts.</p>
-              <p class="v-bring">Before any work begins, I make sure I understand what the client needs and what a good outcome looks like. Then I scope the work clearly and plan for what could change.</p>
+              <p class="v-line accent">Research and insights, from segmentation models to brand tracking.</p>
+              <p class="v-bring">I design and run research, from surveys and segmentation to brand health tracking, and turn the results into clear priorities. I'm comfortable working with large datasets and presenting findings to senior leadership.</p>
 
               <div class="case-block">
                 <div class="slider-head">
@@ -631,20 +656,20 @@
                 </div>
                 <ul class="slider">
                   <li class="case">
-                    <p class="case-tag">PS&amp;Co Brand Studio</p>
-                    <h4 class="case-title">Scoping and pricing client projects</h4>
-                    <p class="case-text">I scoped and priced client research projects, so each one matched the client's goals and budget before work began.</p>
-                  </li>
-                  <li class="case">
-                    <p class="case-tag">FIFA World Cup 2026</p>
-                    <h4 class="case-title">Planning for what could change</h4>
-                    <p class="case-text">Planning started late, so I built the program around tight timelines and fewer options, and coordinated with FIFA to keep all programming within sponsorship guidelines.</p>
-                  </li>
-                  <li class="case">
-                    <p class="case-tag">Prospera, BC credit union</p>
+                    <p class="case-tag">BC credit union</p>
                     <span class="case-stat accent">70,000+</span>
                     <h4 class="case-title">Data points in one segmentation model</h4>
-                    <p class="case-text">I built a segmentation model across 9 member cohorts, showing who Prospera's members are and what they need.</p>
+                    <p class="case-text">I built a segmentation model across 9 member cohorts, showing who the credit union's members are and what they need.</p>
+                  </li>
+                  <li class="case">
+                    <p class="case-tag">Canadian restaurant chain</p>
+                    <h4 class="case-title">A brand health study that became the benchmark</h4>
+                    <p class="case-text">I built the structure and metrics of a brand health study that the client now uses as its benchmark.</p>
+                  </li>
+                  <li class="case">
+                    <p class="case-tag">KindCo Consulting</p>
+                    <h4 class="case-title">Customer personas and messaging</h4>
+                    <p class="case-text">I built the customer personas and messaging behind the acquisition pipelines that helped a leadership workshop become the core of the business.</p>
                   </li>
                 </ul>
               </div>
@@ -652,29 +677,39 @@
               <div class="for-you">
                 <h4 class="accent">What this could look like for you</h4>
                 <ul>
-                  <li>A clear brief and scope before work starts, so everyone agrees on the outcome</li>
-                  <li>Customer research and segmentation, so product and marketing know who they're building and selling for</li>
-                  <li>Contingency plans for the parts most likely to change</li>
+                  <li>A lean customer survey and segmentation, so product and marketing know who they're building and selling for</li>
+                  <li>Recurring brand or customer tracking that gives every campaign a benchmark</li>
+                  <li>Research turned into a short list of priorities, not a long report</li>
                 </ul>
               </div>
             </article>
 
-            <!-- ---------- STAGE 2: CONNECT ---------- -->
+            <!-- ---------- AREA 2: CONNECT ---------- -->
             <article class="vertical" id="connect">
               <div class="v-head"><span class="v-num">02</span><h3 class="v-name">Connect</h3></div>
-              <p class="v-line accent">Keeping everyone involved aligned and invested.</p>
-              <p class="v-bring">While the work happens, I keep clients, partners and stakeholders aligned. I build trust with senior contacts and keep communication clear across teams, time zones and cultures.</p>
+              <p class="v-line accent">Client and partner relationships, from VP-level accounts to bookings in 200 countries.</p>
+              <p class="v-bring">I build trust with senior clients and partners, scope work that fits their goals and budget, and keep communication clear across teams, time zones and cultures.</p>
 
               <div class="case-block">
                 <div class="slider-head">
                   <p class="slider-label">Case studies</p>
                   <div class="slider-controls">
-                    <span class="slider-count" aria-hidden="true">1 / 3</span>
+                    <span class="slider-count" aria-hidden="true">1 / 4</span>
                     <button class="slider-btn" data-dir="-1" aria-label="Previous case">&larr;</button>
                     <button class="slider-btn" data-dir="1" aria-label="Next case">&rarr;</button>
                   </div>
                 </div>
                 <ul class="slider">
+                  <li class="case">
+                    <p class="case-tag">PS&amp;Co Brand Studio · Canadian restaurant chain</p>
+                    <h4 class="case-title">Direct contact for the VP of Marketing</h4>
+                    <p class="case-text">I worked directly with the client's VP of Marketing, and the work expanded into a recurring brand health study and yearly campaign research.</p>
+                  </li>
+                  <li class="case">
+                    <p class="case-tag">PS&amp;Co Brand Studio</p>
+                    <h4 class="case-title">Scoping and pricing client projects</h4>
+                    <p class="case-text">I scoped and priced client research projects, so each one matched the client's goals and budget before work began.</p>
+                  </li>
                   <li class="case">
                     <p class="case-tag">Flytographer</p>
                     <span class="case-stat accent">NPS 95</span>
@@ -687,29 +722,24 @@
                     <h4 class="case-title">Client satisfaction on a platform with about 1 million users</h4>
                     <p class="case-text">I onboarded clients and handled Salesforce-compatible imports for 100+ client files.</p>
                   </li>
-                  <li class="case">
-                    <p class="case-tag">PS&amp;Co Brand Studio · White Spot</p>
-                    <h4 class="case-title">Direct contact for the VP of Marketing</h4>
-                    <p class="case-text">I worked directly with White Spot's VP of Marketing, and the work expanded into a recurring brand health study and yearly campaign research.</p>
-                  </li>
                 </ul>
               </div>
 
               <div class="for-you">
                 <h4 class="accent">What this could look like for you</h4>
                 <ul>
-                  <li>One point of contact that senior clients and partners trust</li>
-                  <li>Clear, consistent communication across teams and time zones</li>
+                  <li>Clear scoping and pricing, so partners know exactly what they're getting</li>
                   <li>Account plans that turn one-off projects into recurring work</li>
+                  <li>One point of contact that senior clients and partners trust</li>
                 </ul>
               </div>
             </article>
 
-            <!-- ---------- STAGE 3: DELIVER ---------- -->
+            <!-- ---------- AREA 3: DELIVER ---------- -->
             <article class="vertical" id="deliver">
               <div class="v-head"><span class="v-num">03</span><h3 class="v-name">Deliver</h3></div>
-              <p class="v-line accent">Work that's ready to use, whatever form it takes.</p>
-              <p class="v-bring">The result is what counts. Whether it's an insights deck leadership acts on, an optimization plan or a large-scale activation, I deliver work that's ready to use and show what it achieved.</p>
+              <p class="v-line accent">Work at full scale, from executive sessions to a 22-match World Cup program.</p>
+              <p class="v-bring">Whether it's an insights session with a C-suite or a program across several host cities, I deliver work that's ready to use, solve problems as they come up, and report on what it achieved.</p>
 
               <div class="case-block">
                 <div class="slider-head">
@@ -722,19 +752,19 @@
                 </div>
                 <ul class="slider">
                   <li class="case">
-                    <p class="case-tag">FIFA World Cup 2026</p>
+                    <p class="case-tag">FIFA World Cup 2026 · Global sponsor</p>
                     <span class="case-stat accent">22 matches</span>
-                    <h4 class="case-title">A million-dollar hospitality activation across 7 host cities</h4>
+                    <h4 class="case-title">Executive hospitality across 7 host cities</h4>
                     <p class="case-text">I ran a sponsorship hospitality program for VP and CEO-level guests, including 500+ tickets, transport and hotels, and was onsite lead at 7 matches.</p>
                   </li>
                   <li class="case">
-                    <p class="case-tag">Prospera, BC credit union</p>
+                    <p class="case-tag">BC credit union</p>
                     <span class="case-stat accent">35</span>
                     <h4 class="case-title">Best practices prioritized by the C-suite</h4>
-                    <p class="case-text">I facilitated an executive working session where VPs and the C-suite prioritized 35 best practices from the research. The work now supports their merger planning.</p>
+                    <p class="case-text">I facilitated an executive working session where VPs and the C-suite prioritized 35 best practices from the research.</p>
                   </li>
                   <li class="case">
-                    <p class="case-tag">FIFA World Cup 2026</p>
+                    <p class="case-tag">FIFA World Cup 2026 · Global sponsor</p>
                     <h4 class="case-title">Budget dashboards and a final impact report</h4>
                     <p class="case-text">I built the dashboards that tracked budget through the program, and the report that showed what it delivered.</p>
                   </li>
@@ -744,14 +774,49 @@
               <div class="for-you">
                 <h4 class="accent">What this could look like for you</h4>
                 <ul>
-                  <li>Insights turned into a short list of priorities, not a long report</li>
                   <li>One owner for work that spans several teams or partners</li>
-                  <li>Dashboards and an impact report, so you know what the work delivered</li>
+                  <li>Simple dashboards that track budget and progress as you go</li>
+                  <li>An impact report at the end, so you know what the work delivered</li>
                 </ul>
               </div>
             </article>
 
           </div>
+      </div>
+    </section>
+
+    <!-- ===================== SELECTED WORK (cream) ===================== -->
+    <!-- Full case studies, start to finish. Each card links to work-in-progress.html for now.
+         When a case study is ready, point its link at the new page instead. -->
+    <section class="band band--cream" id="selected-work">
+      <div class="wrap">
+        <p class="eyebrow">Selected work</p>
+        <h2 class="section-title">Three projects, <span class="accent berry">start</span> to finish.</h2>
+        <p class="work-intro">From scoping and building to research, analysis and execution. Client details are anonymized.</p>
+
+        <div class="work-list">
+          <a class="work-card" href="work-in-progress.html">
+            <span class="work-num">01</span>
+            <span class="work-tag">Consumer research</span>
+            <h3 class="work-title">Member segmentation for a BC credit union</h3>
+            <p class="work-text">From scoping the study to a 70,000+ data point model, and an executive session that turned it into 35 priorities.</p>
+            <span class="work-more">Case study coming soon <span aria-hidden="true">&rarr;</span></span>
+          </a>
+          <a class="work-card" href="work-in-progress.html">
+            <span class="work-num">02</span>
+            <span class="work-tag">Event program</span>
+            <h3 class="work-title">Executive hospitality at the FIFA World Cup 2026</h3>
+            <p class="work-text">Building a 22-match program from a late start, running it onsite, and solving problems as they came up.</p>
+            <span class="work-more">Case study coming soon <span aria-hidden="true">&rarr;</span></span>
+          </a>
+          <a class="work-card" href="work-in-progress.html">
+            <span class="work-num">03</span>
+            <span class="work-tag">Brand research</span>
+            <h3 class="work-title">Brand health tracking for a Canadian restaurant chain</h3>
+            <p class="work-text">Designing a study the client now uses as its benchmark, and turning results into campaign direction.</p>
+            <span class="work-more">Case study coming soon <span aria-hidden="true">&rarr;</span></span>
+          </a>
+        </div>
       </div>
     </section>
 
