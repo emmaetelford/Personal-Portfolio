@@ -19,17 +19,17 @@
     /* ===================== COLOURS AND TYPE ===================== */
     :root {
       /* Light sections */
-      --cream: #F5F1EB;
-      --stone: #EAE3D9;
-      --ink: #161315;
-      --ink-soft: #5E565B;
+      --mist: #F3F5F7;
+      --frost: #E3E8ED;
+      --ink: #0F1317;
+      --ink-soft: #56616C;
 
-      /* Dark sections (nearly black, warm) */
-      --night: #141114;
-      --night-2: #1C181B;
-      --night-line: #2E282C;
-      --paper: #F2EDE6;
-      --paper-soft: #A39A9F;
+      /* Dark sections (nearly black, cool) */
+      --night: #0D1014;
+      --night-2: #161B21;
+      --night-line: #27303A;
+      --paper: #EDF1F5;
+      --paper-soft: #97A2AD;
 
       /* Accent: berry red. Brighter version for dark backgrounds. */
       --berry: #9E1F45;
@@ -47,7 +47,7 @@
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body {
       margin: 0;
-      background: var(--cream);
+      background: var(--mist);
       color: var(--ink);
       font-family: var(--sans);
       font-size: 17px;
@@ -98,19 +98,19 @@
     /* ===================== SECTION BACKGROUNDS ===================== */
     /* Each section alternates so the page reads in clear blocks */
     .band { position: relative; padding: clamp(88px, 12vw, 150px) 0; }
-    .band--cream { background: var(--cream); color: var(--ink); }
-    .band--stone { background: var(--stone); color: var(--ink); }
+    .band--mist { background: var(--mist); color: var(--ink); }
+    .band--frost { background: var(--frost); color: var(--ink); }
     .band--night { background: var(--night); color: var(--paper); }
 
     /* ===================== HERO (full-window image) ===================== */
-    /* IMAGE: images/hero.jpg. A cream gradient sits over the left side so the text stays readable. */
+    /* IMAGE: images/hero.jpg. A light gradient sits over the left side so the text stays readable. */
     .hero {
       position: relative;
       min-height: 100vh;
       min-height: 100svh;
       display: flex;
       flex-direction: column;
-      background: var(--cream) url("images/hero.jpg") center / cover no-repeat;
+      background: var(--mist) url("images/hero.jpg") center / cover no-repeat;
       isolation: isolate;
     }
     .hero::before {
@@ -120,11 +120,11 @@
       z-index: -1;
       background:
         linear-gradient(90deg,
-          rgba(245, 241, 235, 0.97) 0%,
-          rgba(245, 241, 235, 0.93) 34%,
-          rgba(245, 241, 235, 0.55) 58%,
-          rgba(245, 241, 235, 0.05) 85%),
-        linear-gradient(0deg, rgba(245, 241, 235, 0.35), rgba(245, 241, 235, 0) 30%);
+          rgba(243, 245, 247, 0.97) 0%,
+          rgba(243, 245, 247, 0.93) 34%,
+          rgba(243, 245, 247, 0.55) 58%,
+          rgba(243, 245, 247, 0.05) 85%),
+        linear-gradient(0deg, rgba(243, 245, 247, 0.35), rgba(243, 245, 247, 0) 30%);
     }
     .topbar {
       display: flex;
@@ -137,9 +137,9 @@
 
     /* Frosted glass, used for the nav and the scroll cue over the image */
     .glass {
-      background: rgba(245, 241, 235, 0.55);
+      background: rgba(243, 245, 247, 0.55);
       border: 1px solid rgba(255, 255, 255, 0.7);
-      box-shadow: 0 10px 30px rgba(22, 19, 21, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      box-shadow: 0 10px 30px rgba(15, 19, 23, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
       -webkit-backdrop-filter: blur(14px) saturate(1.4);
       backdrop-filter: blur(14px) saturate(1.4);
       border-radius: 999px;
@@ -263,7 +263,7 @@
       height: 0;
       width: 6px;
       margin-left: -3px;
-      background: linear-gradient(90deg, #d9d6d8, #ffffff 45%, #e6e3e5);
+      background: linear-gradient(90deg, #d5dbe1, #ffffff 45%, #e3e7eb);
       box-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 26px rgba(255, 255, 255, 0.35);
       z-index: 1;
     }
@@ -447,15 +447,15 @@
       background: var(--berry-bright);
     }
 
-    /* ===================== ABOUT (cream) ===================== */
+    /* ===================== ABOUT (mist) ===================== */
     .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px, 6vw, 96px); }
     .about-copy p { margin: 0 0 18px; font-size: 18px; }
     .about-copy p:first-child { font-size: 22px; line-height: 1.45; }
-    .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; padding-top: 28px; border-top: 1px solid rgba(22, 19, 21, 0.15); }
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; padding-top: 28px; border-top: 1px solid rgba(15, 19, 23, 0.15); }
     .fact-label { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
     .fact-value { font-size: 16px; font-weight: 600; }
 
-    /* ===================== SELECTED WORK (cream) ===================== */
+    /* ===================== SELECTED WORK (mist) ===================== */
     .work-intro { max-width: 36em; margin: 0 0 48px; font-size: 18px; color: var(--ink-soft); }
     .work-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .work-card {
@@ -469,7 +469,7 @@
       text-decoration: none;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-    .work-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(22, 19, 21, 0.25); }
+    .work-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(15, 19, 23, 0.25); }
     .work-num { font-family: var(--serif); font-style: italic; font-size: 40px; line-height: 1; color: var(--berry-bright); }
     .work-tag { margin: auto 0 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--paper-soft); }
     .work-title { margin: 0 0 12px; font-size: 22px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
@@ -477,14 +477,14 @@
     .work-more { font-size: 14px; font-weight: 600; color: var(--paper); }
     .work-card:hover .work-more { color: var(--berry-bright); }
 
-    /* ===================== PEOPLE (stone) ===================== */
+    /* ===================== PEOPLE (frost) ===================== */
     .community-intro { max-width: 36em; margin: 0 0 48px; font-size: 18px; color: var(--ink-soft); }
     .community-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .community-item {
       padding: 28px;
       border-radius: 18px;
-      background: var(--cream);
-      border: 1px solid rgba(22, 19, 21, 0.08);
+      background: var(--mist);
+      border: 1px solid rgba(15, 19, 23, 0.08);
     }
     .community-item h3 { margin: 0 0 4px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
     .community-meta { margin: 0 0 14px; font-size: 13px; color: var(--berry); font-weight: 600; }
@@ -492,7 +492,7 @@
     .community-list { margin-bottom: 56px; }
     .community-list:last-child { margin-bottom: 0; }
     .people-sub { margin: 0 0 18px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
-    .quote { margin: 0; padding: 32px; border-radius: 18px; background: var(--cream); border: 1px solid rgba(22, 19, 21, 0.08); }
+    .quote { margin: 0; padding: 32px; border-radius: 18px; background: var(--mist); border: 1px solid rgba(15, 19, 23, 0.08); }
     .quote blockquote { margin: 0 0 22px; font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.4; }
     .quote figcaption { font-size: 14px; color: var(--ink-soft); }
     .quote figcaption strong { display: block; color: var(--ink); }
@@ -518,9 +518,9 @@
       .hero { background-position: 70% center; }
       .hero::before {
         background: linear-gradient(180deg,
-          rgba(245, 241, 235, 0.55) 0%,
-          rgba(245, 241, 235, 0.88) 35%,
-          rgba(245, 241, 235, 0.94) 100%);
+          rgba(243, 245, 247, 0.55) 0%,
+          rgba(243, 245, 247, 0.88) 35%,
+          rgba(243, 245, 247, 0.94) 100%);
       }
       .about-grid { grid-template-columns: 1fr; }
       .community-list { grid-template-columns: 1fr; }
@@ -582,9 +582,9 @@
 
   <main>
 
-    <!-- ===================== ABOUT (cream) ===================== -->
+    <!-- ===================== ABOUT (mist) ===================== -->
     <!-- A short introduction before "How I work". -->
-    <section class="band band--cream" id="about">
+    <section class="band band--mist" id="about">
       <div class="wrap">
         <p class="eyebrow">About</p>
         <div class="about-grid">
@@ -785,22 +785,22 @@
       </div>
     </section>
 
-    <!-- ===================== SELECTED WORK (cream) ===================== -->
+    <!-- ===================== SELECTED WORK (mist) ===================== -->
     <!-- Full case studies, start to finish. Each card links to work-in-progress.html for now.
          When a case study is ready, point its link at the new page instead. -->
-    <section class="band band--cream" id="selected-work">
+    <section class="band band--mist" id="selected-work">
       <div class="wrap">
         <p class="eyebrow">Selected work</p>
         <h2 class="section-title">Three projects, <span class="accent berry">start</span> to finish.</h2>
         <p class="work-intro">From scoping and building to research, analysis and execution. Client details are anonymized.</p>
 
         <div class="work-list">
-          <a class="work-card" href="work-in-progress.html">
+          <a class="work-card" href="case-studies/credit-union.html">
             <span class="work-num">01</span>
             <span class="work-tag">Consumer research</span>
             <h3 class="work-title">Member segmentation for a BC credit union</h3>
             <p class="work-text">From scoping the study to a 70,000+ data point model, and an executive session that turned it into 35 priorities.</p>
-            <span class="work-more">Case study coming soon <span aria-hidden="true">&rarr;</span></span>
+            <span class="work-more">Read the case study <span aria-hidden="true">&rarr;</span></span>
           </a>
           <a class="work-card" href="work-in-progress.html">
             <span class="work-num">02</span>
@@ -822,8 +822,8 @@
 
     <!-- FUTURE: Full experience timeline section goes here -->
 
-    <!-- ===================== PEOPLE (stone) ===================== -->
-    <section class="band band--stone" id="people">
+    <!-- ===================== PEOPLE (frost) ===================== -->
+    <section class="band band--frost" id="people">
       <div class="wrap">
         <p class="eyebrow">People</p>
         <h2 class="section-title">The people behind the <span class="accent berry">work</span>.</h2>

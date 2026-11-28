@@ -1,0 +1,317 @@
+/* =====================================================================
+   CASE STUDY PAGES
+   Shared by every page in /case-studies and the private pages.
+   Colours match index.html. If you change one, change both.
+   ===================================================================== */
+
+:root {
+  /* Light sections */
+  --mist: #F3F5F7;
+  --frost: #E3E8ED;
+  --ink: #0F1317;
+  --ink-soft: #56616C;
+
+  /* Dark sections (nearly black, cool) */
+  --night: #0D1014;
+  --night-2: #161B21;
+  --night-line: #27303A;
+  --paper: #EDF1F5;
+  --paper-soft: #97A2AD;
+
+  /* Accent: berry red. Brighter version for dark backgrounds. */
+  --berry: #9E1F45;
+  --berry-bright: #E0466F;
+
+  --sans: "Aileron", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+
+  --wrap: 1160px;
+  --pad: clamp(20px, 5vw, 56px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--mist);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
+
+.accent {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  letter-spacing: -0.01em;
+}
+.berry { color: var(--berry); }
+.dark .berry { color: var(--berry-bright); }
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 28px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.eyebrow::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: 0.35; }
+.dark .eyebrow { color: var(--paper-soft); }
+
+/* ===================== TOP BAR ===================== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+.logo { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; text-decoration: none; }
+.back { font-size: 14px; font-weight: 600; text-decoration: none; color: var(--ink-soft); transition: color 0.2s ease; }
+.back:hover { color: var(--berry); }
+
+/* ===================== HEADER (light) ===================== */
+.cs-header { padding: clamp(40px, 8vw, 96px) 0 clamp(64px, 9vw, 112px); }
+.cs-title {
+  margin: 0 0 24px;
+  max-width: 15em;
+  font-size: clamp(40px, 6vw, 80px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.cs-lede { max-width: 36em; margin: 0 0 56px; font-size: 20px; line-height: 1.5; color: var(--ink-soft); }
+
+.cs-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(15, 19, 23, 0.15);
+}
+.cs-stat-num { display: block; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.05; color: var(--berry); }
+.cs-stat-label { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.cs-note { margin: 28px 0 0; font-size: 13px; color: var(--ink-soft); }
+
+/* ===================== PHASES (dark) ===================== */
+.phases { background: var(--night); color: var(--paper); padding: clamp(88px, 12vw, 150px) 0; }
+
+/* Two columns: the glass progress rail, then the phases */
+.journey {
+  position: relative;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: clamp(16px, 4vw, 48px);
+}
+
+.rail { position: relative; }
+.rail-track,
+.rail-fill { position: absolute; left: 50%; border-radius: 999px; }
+.rail-track {
+  width: 14px;
+  margin-left: -7px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25), inset 0 -6px 12px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.4);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  backdrop-filter: blur(10px) saturate(1.4);
+}
+.rail-fill {
+  height: 0;
+  width: 6px;
+  margin-left: -3px;
+  background: linear-gradient(90deg, #d5dbe1, #ffffff 45%, #e3e7eb);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 26px rgba(255, 255, 255, 0.35);
+  z-index: 1;
+}
+.rail-dot {
+  position: absolute;
+  left: 50%;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 45%), rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), inset 0 -8px 14px rgba(0, 0, 0, 0.35), 0 10px 26px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(12px) saturate(1.5);
+  backdrop-filter: blur(12px) saturate(1.5);
+  transition: border-color 0.5s ease, box-shadow 0.5s ease;
+}
+.rail-dot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  transform: scale(0.6);
+  transition: background 0.5s ease, transform 0.5s ease, box-shadow 0.5s ease;
+}
+.rail-dot.is-lit { border-color: rgba(255, 255, 255, 0.55); }
+.rail-dot.is-lit::after {
+  background: #fff;
+  transform: scale(1);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.95), 0 0 28px rgba(255, 255, 255, 0.5);
+}
+
+/* One phase: text on the left, visual on the right */
+.phase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+  padding-bottom: clamp(96px, 13vw, 150px);
+}
+.phase:last-child { padding-bottom: 0; }
+
+.js .phase > * {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .phase > *:nth-child(2) { transition-delay: 0.15s; }
+.js .phase.is-visible > * { opacity: 1; transform: none; }
+
+.phase-num { display: block; margin-bottom: 10px; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--berry-bright); }
+.phase-name { margin: 0 0 10px; font-size: clamp(32px, 4vw, 52px); font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+.phase-question { margin: 0 0 28px; font-size: clamp(20px, 2vw, 26px); line-height: 1.3; color: var(--paper); }
+.phase-body ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+.phase-body li { position: relative; padding-left: 22px; color: var(--paper-soft); }
+.phase-body li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--berry-bright);
+}
+
+/* ===================== VISUALS ===================== */
+/* Each visual sits in a glass panel. To use your own image, replace the
+   contents of .visual-frame with <img src="..." alt="...">. */
+.visual { margin: 0; }
+.visual-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18), 0 24px 60px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+.visual-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+.visual figcaption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--paper-soft);
+}
+.tag-placeholder {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Placeholder diagrams (no real data) */
+.vz-label { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--paper-soft); }
+
+/* Phase 1: three cohorts, three personas each */
+.vz-cohorts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; height: 100%; }
+.vz-cohort {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.vz-persona { flex: 1; display: grid; place-items: center; border-radius: 10px; background: rgba(255, 255, 255, 0.05); }
+.vz-persona span { width: 34%; aspect-ratio: 1; border-radius: 50%; background: rgba(255, 255, 255, 0.22); }
+.vz-cohort:nth-child(2) .vz-persona span { background: rgba(224, 70, 111, 0.65); }
+
+/* Phase 2: 80 video responses, some grouped into themes */
+.vz-videos { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; align-content: center; height: 100%; }
+.vz-videos span { aspect-ratio: 16 / 10; border-radius: 4px; background: rgba(255, 255, 255, 0.12); }
+.vz-videos span.t1 { background: rgba(224, 70, 111, 0.75); }
+.vz-videos span.t2 { background: rgba(255, 255, 255, 0.55); }
+
+/* Phase 3: ranked best practices */
+.vz-rank { display: grid; gap: 12px; align-content: center; height: 100%; }
+.vz-row { display: grid; grid-template-columns: 28px 1fr; align-items: center; gap: 12px; }
+.vz-row b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 18px; color: var(--paper-soft); }
+.vz-bar { height: 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); }
+.vz-row:first-child .vz-bar { background: var(--berry-bright); }
+
+/* Along the way: weekly and bi-weekly cadence */
+.vz-cadence { display: grid; gap: 22px; align-content: center; height: 100%; }
+.vz-track { display: grid; grid-template-columns: 110px repeat(12, 1fr); align-items: center; gap: 6px; }
+.vz-track i { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); }
+.vz-track i.on { background: rgba(255, 255, 255, 0.7); }
+.vz-track.berry-row i.on { background: var(--berry-bright); }
+
+/* Generic placeholder for pages without a custom diagram */
+.vz-empty { display: grid; place-items: center; height: 100%; border-radius: 14px; border: 1px dashed rgba(255, 255, 255, 0.2); text-align: center; color: var(--paper-soft); font-size: 14px; }
+
+/* ===================== FOOTER ===================== */
+.cs-next { padding: clamp(72px, 10vw, 120px) 0; background: var(--frost); }
+.cs-next-grid { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; }
+.cs-next h2 { margin: 0; font-size: clamp(28px, 3.6vw, 44px); font-weight: 800; line-height: 1.05; letter-spacing: -0.035em; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--ink);
+  color: var(--mist);
+  transition: background 0.2s ease;
+}
+.btn:hover { background: var(--berry); }
+.btn--ghost { background: transparent; color: var(--ink); border: 1px solid rgba(15, 19, 23, 0.25); }
+.btn--ghost:hover { background: transparent; border-color: var(--berry); color: var(--berry); }
+.cs-footer { padding: 28px 0; background: var(--night); color: var(--paper-soft); font-size: 13px; }
+
+/* ===================== SMALL SCREENS ===================== */
+@media (max-width: 900px) {
+  .phase { grid-template-columns: 1fr; }
+  .cs-stats { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .journey { grid-template-columns: 34px minmax(0, 1fr); gap: 14px; }
+  .rail-dot { width: 28px; height: 28px; margin: -14px 0 0 -14px; }
+  .rail-track { width: 12px; margin-left: -6px; }
+  .vz-track { grid-template-columns: 74px repeat(12, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .phase > *, .rail-dot, .rail-dot::after { transition: none; }
+}
