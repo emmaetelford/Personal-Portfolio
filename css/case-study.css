@@ -175,8 +175,8 @@ a { color: inherit; }
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: clamp(28px, 5vw, 72px);
-  align-items: start;
-  padding-bottom: clamp(96px, 13vw, 150px);
+  align-items: center;
+  padding-bottom: clamp(56px, 7vw, 88px);
 }
 .phase:last-child { padding-bottom: 0; }
 

@@ -19,14 +19,14 @@
     dots.push(d);
   });
 
-  // Line each dot up with its phase title
+  // Line each dot up with the middle of its phase
   function place() {
     var top = journey.getBoundingClientRect().top;
     dotY = [];
     phases.forEach(function (p, i) {
-      var name = p.querySelector('.phase-name');
-      var r = name.getBoundingClientRect();
-      var y = r.top - top + r.height / 2;
+      var r = p.getBoundingClientRect();
+      var pad = parseFloat(getComputedStyle(p).paddingBottom) || 0;
+      var y = r.top - top + (r.height - pad) / 2;
       dotY.push(y);
       dots[i].style.top = y + 'px';
     });
@@ -35,9 +35,10 @@
     update();
   }
 
-  // The fill follows a line 60% of the way down the screen
+  // The fill follows a line 70% of the way down the screen, so each phase
+  // lights up as its middle comes into view
   function update() {
-    var line = window.innerHeight * 0.6 - journey.getBoundingClientRect().top;
+    var line = window.innerHeight * 0.7 - journey.getBoundingClientRect().top;
     var len = Math.max(0, Math.min(line - dotY[0], dotY[dotY.length - 1] - dotY[0]));
     fill.style.height = len + 'px';
     dots.forEach(function (d, i) {

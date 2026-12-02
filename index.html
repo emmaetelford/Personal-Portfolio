@@ -31,6 +31,12 @@
       --paper: #EDF1F5;
       --paper-soft: #97A2AD;
 
+      /* Blush: a pale pink section background. Wine: deep burgundy, used for the Selected work cards */
+      --blush-bg: #F2E6EA;
+      --wine: #3A0F1E;
+      --wine-line: rgba(255, 255, 255, 0.16);
+      --blush: #F4A6BD;
+
       /* Accent: berry red. Brighter version for dark backgrounds. */
       --berry: #9E1F45;
       --berry-bright: #E0466F;
@@ -101,6 +107,7 @@
     .band--mist { background: var(--mist); color: var(--ink); }
     .band--frost { background: var(--frost); color: var(--ink); }
     .band--night { background: var(--night); color: var(--paper); }
+    .band--blush { background: var(--blush-bg); color: var(--ink); }
 
     /* ===================== HERO (full-window image) ===================== */
     /* IMAGE: images/hero.jpg. A light gradient sits over the left side so the text stays readable. */
@@ -325,40 +332,6 @@
     }
     .stages.is-done .stages-cue { opacity: 1; }
 
-    /* ---------- Part 2: case studies, one block per stage ---------- */
-    .details { padding-top: clamp(40px, 8vw, 96px); padding-bottom: clamp(88px, 12vw, 150px); }
-    .vertical { padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--night-line); }
-    .vertical:last-child { padding-bottom: 0; }
-    .js .vertical > * {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-    }
-    .js .vertical > *:nth-child(2) { transition-delay: 0.08s; }
-    .js .vertical > *:nth-child(3) { transition-delay: 0.16s; }
-    .js .vertical > *:nth-child(4) { transition-delay: 0.24s; }
-    .js .vertical > *:nth-child(5) { transition-delay: 0.32s; }
-    .js .vertical.is-visible > * { opacity: 1; transform: none; }
-
-    .v-head { display: flex; align-items: baseline; gap: 18px; margin: 0 0 14px; }
-    .v-num { font-size: 15px; font-weight: 600; letter-spacing: 0.1em; color: var(--berry-bright); }
-    .v-name {
-      margin: 0;
-      font-size: clamp(36px, 5vw, 64px);
-      font-weight: 800;
-      line-height: 0.95;
-      letter-spacing: -0.05em;
-      text-transform: uppercase;
-    }
-    .v-line {
-      margin: 0 0 28px;
-      max-width: 22em;
-      font-size: clamp(24px, 2.6vw, 34px);
-      line-height: 1.2;
-      color: var(--paper);
-    }
-    .v-bring { max-width: 38em; margin: 0 0 44px; color: var(--paper-soft); }
-
     /* ---------- Business case slider ---------- */
     .slider-head {
       display: flex;
@@ -424,28 +397,104 @@
     .case-stat + .case-title { margin-top: 10px; }
     .case-text { margin: 0; font-size: 15px; line-height: 1.55; color: var(--paper-soft); }
 
-    /* ---------- What this could look like for you ---------- */
-    .for-you { border-top: 1px solid var(--night-line); padding-top: 26px; }
-    .for-you h4 { margin: 0 0 16px; font-size: 22px; font-weight: 400; }
-    .for-you ul {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
+    /* ===================== THE SPECIFICS (frost) ===================== */
+    .spec-head { margin-bottom: clamp(36px, 5vw, 56px); }
+
+    /* Tabs: one large button per step. The active one turns dark. */
+    .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: clamp(40px, 5vw, 64px); }
+    .tab {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      padding: 22px 26px;
+      border: 1px solid rgba(15, 19, 23, 0.2);
+      border-radius: 16px;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      min-width: 0;
+      transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
     }
-    .for-you li { position: relative; padding-left: 18px; font-size: 15px; color: var(--paper-soft); }
-    .for-you li::before {
-      content: "";
+    .tab:hover { border-color: var(--ink); }
+    .tab[aria-selected="true"] { background: var(--night); color: var(--paper); border-color: var(--night); }
+    .tab-num { font-size: 26px; line-height: 1; color: var(--berry); }
+    .tab[aria-selected="true"] .tab-num { color: var(--berry-bright); }
+    .tab-name { font-size: clamp(22px, 2.6vw, 34px); font-weight: 800; letter-spacing: -0.04em; text-transform: uppercase; line-height: 1; }
+
+    /* Panel: words and a halftone visual, then the case slider */
+    .panel { animation: panel-in 0.5s ease; }
+    @keyframes panel-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .panel-top { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(28px, 5vw, 72px); align-items: center; margin-bottom: clamp(48px, 6vw, 72px); }
+    .panel-line { margin: 0 0 20px; font-size: clamp(26px, 3vw, 40px); line-height: 1.15; color: var(--ink); }
+    .panel-bring { max-width: 34em; margin: 0 0 28px; color: var(--ink-soft); }
+
+    .more {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 34em;
+      padding: 16px 0;
+      border: 0;
+      border-top: 1px solid rgba(15, 19, 23, 0.2);
+      border-bottom: 1px solid rgba(15, 19, 23, 0.2);
+      background: none;
+      color: var(--ink);
+      font: inherit;
+      font-size: 21px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .more:hover { color: var(--berry); }
+    .more-icon { font-family: var(--sans); font-size: 24px; line-height: 1; transition: transform 0.3s ease; }
+    .more[aria-expanded="true"] .more-icon { transform: rotate(45deg); }
+    .foryou { max-width: 34em; margin: 0; padding: 6px 0 0; list-style: none; counter-reset: fy; }
+    .foryou li { counter-increment: fy; display: grid; grid-template-columns: 2em 1fr; padding: 12px 0; border-bottom: 1px solid rgba(15, 19, 23, 0.12); font-size: 17px; }
+    .foryou li::before { content: counter(fy, lower-roman) "."; font-family: var(--serif); font-style: italic; color: var(--berry); }
+
+    .panel-visual { position: relative; margin: 0; aspect-ratio: 4 / 5; max-height: 520px; border-radius: 18px; overflow: hidden; background: var(--night); }
+    .panel-visual img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; }
+    .panel-visual-num {
       position: absolute;
       left: 0;
-      top: 0.62em;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--berry-bright);
+      bottom: 0;
+      padding: 10px 22px 12px;
+      font-size: clamp(40px, 4vw, 56px);
+      line-height: 1;
+      color: #fff;
+      background: var(--berry);
+      border-top-right-radius: 14px;
     }
+
+    /* Case cards on the light background */
+    #specifics .slider-label, #specifics .slider-count { color: var(--ink-soft); }
+    #specifics .slider-btn { border-color: rgba(15, 19, 23, 0.25); color: var(--ink); }
+    #specifics .slider-btn:hover:not(:disabled) { border-color: var(--berry); background: rgba(158, 31, 69, 0.08); }
+    #specifics .case { background: #fff; border-color: rgba(15, 19, 23, 0.08); color: var(--ink); min-height: 0; }
+    #specifics .case-tag { margin-bottom: 26px; }
+    #specifics .case-stat { margin-top: 0; }
+    #specifics .case-title { margin-top: 0; }
+    #specifics .case-stat + .case-title { margin-top: 10px; }
+    #specifics .case:hover { border-color: rgba(158, 31, 69, 0.4); }
+    #specifics .case-tag, #specifics .case-text { color: var(--ink-soft); }
+    #specifics .case-stat { color: var(--berry); }
+
+    /* ===================== SELECTED WORK (blush, with wine cards) ===================== */
+    #selected-work .work-intro { color: var(--ink-soft); }
+    #selected-work .work-card { background: var(--wine); border: 0; }
+    #selected-work .work-card:hover { background: #4A1428; box-shadow: 0 18px 40px rgba(58, 15, 30, 0.25); }
+    #selected-work .work-num { color: var(--blush); }
+    .work-img { display: block; height: 150px; margin: -32px -32px 26px; overflow: hidden; border-radius: 17px 17px 0 0; background: var(--wine); }
+    .work-img img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: luminosity; opacity: 0.5; transition: opacity 0.3s ease; }
+    .work-card:hover .work-img img { opacity: 0.75; }
+    #selected-work .work-tag, #selected-work .work-text { color: rgba(255, 255, 255, 0.68); }
+    #selected-work .work-card:hover .work-more { color: var(--blush); }
+
+    /* ===================== GENTLE REVEAL ===================== */
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .js .reveal.in { opacity: 1; transform: none; }
 
     /* ===================== ABOUT (mist) ===================== */
     .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px, 6vw, 96px); }
@@ -526,8 +575,9 @@
       .community-list { grid-template-columns: 1fr; }
       .work-list { grid-template-columns: 1fr; }
       .work-card { min-height: 300px; }
-      .for-you ul { grid-template-columns: 1fr; gap: 12px; }
       .contact-links { grid-template-columns: 1fr 1fr; }
+      .panel-top { grid-template-columns: 1fr; }
+      .panel-visual { aspect-ratio: 16 / 10; max-height: none; }
     }
     @media (max-width: 600px) {
       body { font-size: 16px; }
@@ -541,11 +591,17 @@
       .facts { grid-template-columns: 1fr; }
       .contact-links { grid-template-columns: 1fr; }
       .case { padding: 24px; min-height: 270px; }
+      .tabs { gap: 8px; }
+      .tab { flex-direction: column; gap: 6px; padding: 16px 14px; border-radius: 12px; }
+      .tab-num { font-size: 20px; }
+      .tab-name { font-size: 14px; letter-spacing: -0.01em; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .scroll-cue i { animation: none; }
-      .js .vertical > *, .js .stage, .rail-dot, .rail-dot::after, .case { transition: none; }
+      .js .stage, .rail-dot, .rail-dot::after, .case, .js .reveal { transition: none; }
+      .js .reveal { opacity: 1; transform: none; }
+      .panel { animation: none; }
       .slider { scroll-behavior: auto; }
     }
   </style>
@@ -630,31 +686,69 @@
               </ol>
             </div>
           </div>
-          <a class="stages-cue" href="#understand">Case studies &darr;</a>
+          <a class="stages-cue" href="#specifics">The specifics &darr;</a>
         </div>
       </div>
 
-      <div class="wrap details">
-          <div class="verticals">
+    </section>
 
-            <!-- ---------- AREA 1: UNDERSTAND ---------- -->
-            <!-- To add a case: copy one <li class="case"> block inside the slider and edit it.
-                 The "1 / 3" counter updates itself. The big stat line is optional. -->
-            <article class="vertical" id="understand">
-              <div class="v-head"><span class="v-num">01</span><h3 class="v-name">Understand</h3></div>
-              <p class="v-line accent">Research and insights, from segmentation models to brand tracking.</p>
-              <p class="v-bring">I design and run research, from surveys and segmentation to brand health tracking, and turn the results into clear priorities. I'm comfortable working with large datasets and presenting findings to senior leadership.</p>
+    <!-- ===================== THE SPECIFICS (frost) ===================== -->
+    <!-- One step at a time: click a tab to switch. "What this could look like for you" opens on click. -->
+    <section class="band band--frost" id="specifics">
+      <div class="wrap">
+        <div class="spec-head">
+          <p class="eyebrow">The specifics</p>
+          <h2 class="section-title">Choose a step to see the <span class="accent berry">work</span> behind it.</h2>
+        </div>
 
-              <div class="case-block">
-                <div class="slider-head">
-                  <p class="slider-label">Case studies</p>
-                  <div class="slider-controls">
-                    <span class="slider-count" aria-hidden="true">1 / 3</span>
-                    <button class="slider-btn" data-dir="-1" aria-label="Previous case">&larr;</button>
-                    <button class="slider-btn" data-dir="1" aria-label="Next case">&rarr;</button>
-                  </div>
-                </div>
-                <ul class="slider">
+        <div class="tabs" role="tablist" aria-label="What I do">
+          <button class="tab" role="tab" id="tab-understand" aria-controls="understand" aria-selected="true" data-area="understand">
+            <span class="tab-num accent">01</span>
+            <span class="tab-name">Understand</span>
+          </button>
+          <button class="tab" role="tab" id="tab-connect" aria-controls="connect" aria-selected="false" data-area="connect">
+            <span class="tab-num accent">02</span>
+            <span class="tab-name">Connect</span>
+          </button>
+          <button class="tab" role="tab" id="tab-deliver" aria-controls="deliver" aria-selected="false" data-area="deliver">
+            <span class="tab-num accent">03</span>
+            <span class="tab-name">Deliver</span>
+          </button>
+        </div>
+
+        <!-- ---------- 1: UNDERSTAND ---------- -->
+        <!-- To add a case: copy one <li class="case"> block inside the slider and edit it. The counter updates itself. -->
+        <div class="panel" role="tabpanel" id="understand" aria-labelledby="tab-understand">
+          <div class="panel-top">
+            <div class="panel-words">
+              <p class="panel-line accent">Research and insights, from segmentation models to brand tracking.</p>
+              <p class="panel-bring">I design and run research, from surveys and segmentation to brand health tracking, and turn the results into clear priorities. I'm comfortable working with large datasets and presenting findings to senior leadership.</p>
+
+              <button class="more" aria-expanded="false" aria-controls="foryou-understand">
+                <span class="accent">What this could look like for you</span><span class="more-icon" aria-hidden="true">+</span>
+              </button>
+              <ol class="foryou" id="foryou-understand" hidden>
+                  <li>A lean customer survey and segmentation, so product and marketing know who they're building and selling for</li>
+                  <li>Recurring brand or customer tracking that gives every campaign a benchmark</li>
+                  <li>Research turned into a short list of priorities, not a long report</li>
+                </ol>
+            </div>
+            <figure class="panel-visual">
+              <img src="images/texture-1.jpg" alt="" loading="lazy">
+              <span class="panel-visual-num accent" aria-hidden="true">01</span>
+            </figure>
+          </div>
+
+          <div class="case-block">
+            <div class="slider-head">
+              <p class="slider-label">Case studies</p>
+              <div class="slider-controls">
+                <span class="slider-count" aria-hidden="true">1 / 3</span>
+                <button class="slider-btn" data-dir="-1" aria-label="Previous case">&larr;</button>
+                <button class="slider-btn" data-dir="1" aria-label="Next case">&rarr;</button>
+              </div>
+            </div>
+            <ul class="slider">
                   <li class="case">
                     <p class="case-tag">BC credit union</p>
                     <span class="case-stat accent">70,000+</span>
@@ -672,34 +766,41 @@
                     <p class="case-text">I built the customer personas and messaging behind the acquisition pipelines that helped a leadership workshop become the core of the business.</p>
                   </li>
                 </ul>
+          </div>
+        </div>
+        <!-- ---------- 2: CONNECT ---------- -->
+        <!-- To add a case: copy one <li class="case"> block inside the slider and edit it. The counter updates itself. -->
+        <div class="panel" role="tabpanel" id="connect" aria-labelledby="tab-connect" hidden>
+          <div class="panel-top">
+            <div class="panel-words">
+              <p class="panel-line accent">Client and partner relationships, from VP-level accounts to bookings in 200 countries.</p>
+              <p class="panel-bring">I build trust with senior clients and partners, scope work that fits their goals and budget, and keep communication clear across teams, time zones and cultures.</p>
+
+              <button class="more" aria-expanded="false" aria-controls="foryou-connect">
+                <span class="accent">What this could look like for you</span><span class="more-icon" aria-hidden="true">+</span>
+              </button>
+              <ol class="foryou" id="foryou-connect" hidden>
+                  <li>Clear scoping and pricing, so partners know exactly what they're getting</li>
+                  <li>Account plans that turn one-off projects into recurring work</li>
+                  <li>One point of contact that senior clients and partners trust</li>
+                </ol>
+            </div>
+            <figure class="panel-visual">
+              <img src="images/texture-2.jpg" alt="" loading="lazy">
+              <span class="panel-visual-num accent" aria-hidden="true">02</span>
+            </figure>
+          </div>
+
+          <div class="case-block">
+            <div class="slider-head">
+              <p class="slider-label">Case studies</p>
+              <div class="slider-controls">
+                <span class="slider-count" aria-hidden="true">1 / 4</span>
+                <button class="slider-btn" data-dir="-1" aria-label="Previous case">&larr;</button>
+                <button class="slider-btn" data-dir="1" aria-label="Next case">&rarr;</button>
               </div>
-
-              <div class="for-you">
-                <h4 class="accent">What this could look like for you</h4>
-                <ul>
-                  <li>A lean customer survey and segmentation, so product and marketing know who they're building and selling for</li>
-                  <li>Recurring brand or customer tracking that gives every campaign a benchmark</li>
-                  <li>Research turned into a short list of priorities, not a long report</li>
-                </ul>
-              </div>
-            </article>
-
-            <!-- ---------- AREA 2: CONNECT ---------- -->
-            <article class="vertical" id="connect">
-              <div class="v-head"><span class="v-num">02</span><h3 class="v-name">Connect</h3></div>
-              <p class="v-line accent">Client and partner relationships, from VP-level accounts to bookings in 200 countries.</p>
-              <p class="v-bring">I build trust with senior clients and partners, scope work that fits their goals and budget, and keep communication clear across teams, time zones and cultures.</p>
-
-              <div class="case-block">
-                <div class="slider-head">
-                  <p class="slider-label">Case studies</p>
-                  <div class="slider-controls">
-                    <span class="slider-count" aria-hidden="true">1 / 4</span>
-                    <button class="slider-btn" data-dir="-1" aria-label="Previous case">&larr;</button>
-                    <button class="slider-btn" data-dir="1" aria-label="Next case">&rarr;</button>
-                  </div>
-                </div>
-                <ul class="slider">
+            </div>
+            <ul class="slider">
                   <li class="case">
                     <p class="case-tag">PS&amp;Co Brand Studio · Canadian restaurant chain</p>
                     <h4 class="case-title">Direct contact for the VP of Marketing</h4>
@@ -723,34 +824,41 @@
                     <p class="case-text">I onboarded clients and handled Salesforce-compatible imports for 100+ client files.</p>
                   </li>
                 </ul>
+          </div>
+        </div>
+        <!-- ---------- 3: DELIVER ---------- -->
+        <!-- To add a case: copy one <li class="case"> block inside the slider and edit it. The counter updates itself. -->
+        <div class="panel" role="tabpanel" id="deliver" aria-labelledby="tab-deliver" hidden>
+          <div class="panel-top">
+            <div class="panel-words">
+              <p class="panel-line accent">Work at full scale, from executive sessions to a 22-match World Cup program.</p>
+              <p class="panel-bring">Whether it's an insights session with a C-suite or a program across several host cities, I deliver work that's ready to use, solve problems as they come up, and report on what it achieved.</p>
+
+              <button class="more" aria-expanded="false" aria-controls="foryou-deliver">
+                <span class="accent">What this could look like for you</span><span class="more-icon" aria-hidden="true">+</span>
+              </button>
+              <ol class="foryou" id="foryou-deliver" hidden>
+                  <li>One owner for work that spans several teams or partners</li>
+                  <li>Simple dashboards that track budget and progress as you go</li>
+                  <li>An impact report at the end, so you know what the work delivered</li>
+                </ol>
+            </div>
+            <figure class="panel-visual">
+              <img src="images/texture-3.jpg" alt="" loading="lazy">
+              <span class="panel-visual-num accent" aria-hidden="true">03</span>
+            </figure>
+          </div>
+
+          <div class="case-block">
+            <div class="slider-head">
+              <p class="slider-label">Case studies</p>
+              <div class="slider-controls">
+                <span class="slider-count" aria-hidden="true">1 / 3</span>
+                <button class="slider-btn" data-dir="-1" aria-label="Previous case">&larr;</button>
+                <button class="slider-btn" data-dir="1" aria-label="Next case">&rarr;</button>
               </div>
-
-              <div class="for-you">
-                <h4 class="accent">What this could look like for you</h4>
-                <ul>
-                  <li>Clear scoping and pricing, so partners know exactly what they're getting</li>
-                  <li>Account plans that turn one-off projects into recurring work</li>
-                  <li>One point of contact that senior clients and partners trust</li>
-                </ul>
-              </div>
-            </article>
-
-            <!-- ---------- AREA 3: DELIVER ---------- -->
-            <article class="vertical" id="deliver">
-              <div class="v-head"><span class="v-num">03</span><h3 class="v-name">Deliver</h3></div>
-              <p class="v-line accent">Work at full scale, from executive sessions to a 22-match World Cup program.</p>
-              <p class="v-bring">Whether it's an insights session with a C-suite or a program across several host cities, I deliver work that's ready to use, solve problems as they come up, and report on what it achieved.</p>
-
-              <div class="case-block">
-                <div class="slider-head">
-                  <p class="slider-label">Case studies</p>
-                  <div class="slider-controls">
-                    <span class="slider-count" aria-hidden="true">1 / 3</span>
-                    <button class="slider-btn" data-dir="-1" aria-label="Previous case">&larr;</button>
-                    <button class="slider-btn" data-dir="1" aria-label="Next case">&rarr;</button>
-                  </div>
-                </div>
-                <ul class="slider">
+            </div>
+            <ul class="slider">
                   <li class="case">
                     <p class="case-tag">FIFA World Cup 2026 · Global sponsor</p>
                     <span class="case-stat accent">22 matches</span>
@@ -769,26 +877,15 @@
                     <p class="case-text">I built the dashboards that tracked budget through the program, and the report that showed what it delivered.</p>
                   </li>
                 </ul>
-              </div>
-
-              <div class="for-you">
-                <h4 class="accent">What this could look like for you</h4>
-                <ul>
-                  <li>One owner for work that spans several teams or partners</li>
-                  <li>Simple dashboards that track budget and progress as you go</li>
-                  <li>An impact report at the end, so you know what the work delivered</li>
-                </ul>
-              </div>
-            </article>
-
           </div>
+        </div>
       </div>
     </section>
 
-    <!-- ===================== SELECTED WORK (mist) ===================== -->
+    <!-- ===================== SELECTED WORK (blush, with wine cards) ===================== -->
     <!-- Full case studies, start to finish. Each card links to work-in-progress.html for now.
          When a case study is ready, point its link at the new page instead. -->
-    <section class="band band--mist" id="selected-work">
+    <section class="band band--blush" id="selected-work">
       <div class="wrap">
         <p class="eyebrow">Selected work</p>
         <h2 class="section-title">Three projects, <span class="accent berry">start</span> to finish.</h2>
@@ -796,6 +893,7 @@
 
         <div class="work-list">
           <a class="work-card" href="case-studies/credit-union.html">
+            <span class="work-img" aria-hidden="true"><img src="images/texture-1.jpg" alt="" loading="lazy"></span>
             <span class="work-num">01</span>
             <span class="work-tag">Consumer research</span>
             <h3 class="work-title">Member segmentation for a BC credit union</h3>
@@ -803,6 +901,7 @@
             <span class="work-more">Read the case study <span aria-hidden="true">&rarr;</span></span>
           </a>
           <a class="work-card" href="work-in-progress.html">
+            <span class="work-img" aria-hidden="true"><img src="images/texture-3.jpg" alt="" loading="lazy"></span>
             <span class="work-num">02</span>
             <span class="work-tag">Event program</span>
             <h3 class="work-title">Executive hospitality at the FIFA World Cup 2026</h3>
@@ -810,6 +909,7 @@
             <span class="work-more">Case study coming soon <span aria-hidden="true">&rarr;</span></span>
           </a>
           <a class="work-card" href="work-in-progress.html">
+            <span class="work-img" aria-hidden="true"><img src="images/texture-2.jpg" alt="" loading="lazy"></span>
             <span class="work-num">03</span>
             <span class="work-tag">Brand research</span>
             <h3 class="work-title">Brand health tracking for a Canadian restaurant chain</h3>
@@ -822,8 +922,8 @@
 
     <!-- FUTURE: Full experience timeline section goes here -->
 
-    <!-- ===================== PEOPLE (frost) ===================== -->
-    <section class="band band--frost" id="people">
+    <!-- ===================== PEOPLE (mist) ===================== -->
+    <section class="band band--mist" id="people">
       <div class="wrap">
         <p class="eyebrow">People</p>
         <h2 class="section-title">The people behind the <span class="accent berry">work</span>.</h2>
@@ -958,15 +1058,48 @@
     })();
   </script>
 
-  <!-- ===================== CASE STUDIES: FADE IN ===================== -->
+  <!-- ===================== TABS, TOGGLES AND REVEAL ===================== -->
   <script>
     (function () {
-      var blocks = document.querySelectorAll('.vertical');
-      if (!('IntersectionObserver' in window)) { blocks.forEach(function (b) { b.classList.add('is-visible'); }); return; }
+      var tabs = document.querySelectorAll('.tab');
+      var specifics = document.getElementById('specifics');
+
+      function show(area, scroll) {
+        tabs.forEach(function (t) {
+          var on = t.getAttribute('data-area') === area;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          document.getElementById(t.getAttribute('data-area')).hidden = !on;
+        });
+        window.dispatchEvent(new Event('resize')); // lets the case slider measure itself
+        if (scroll) specifics.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () { show(t.getAttribute('data-area'), false); });
+      });
+
+      // The step names in the rail section open their tab
+      document.querySelectorAll('a[href="#understand"], a[href="#connect"], a[href="#deliver"]').forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); show(a.getAttribute('href').slice(1), true); });
+      });
+
+      // "What this could look like for you"
+      document.querySelectorAll('.more').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var open = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+          document.getElementById(btn.getAttribute('aria-controls')).hidden = open;
+        });
+      });
+
+      // Headings and blocks rise in gently as they reach the screen
+      var els = document.querySelectorAll('#about .eyebrow, .about-grid, .spec-head, .tabs, #selected-work .eyebrow, #selected-work .section-title, .work-intro, .work-card, #people .eyebrow, #people .section-title, .community-intro, .community-list, .people-sub, .contact-title, .contact-links');
+      if (!('IntersectionObserver' in window)) return;
+      els.forEach(function (el) { el.classList.add('reveal'); });
       var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
-      }, { rootMargin: '0px 0px -15% 0px' });
-      blocks.forEach(function (b) { io.observe(b); });
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -10% 0px' });
+      els.forEach(function (el) { io.observe(el); });
     })();
   </script>
 
