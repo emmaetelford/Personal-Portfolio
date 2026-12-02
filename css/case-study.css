@@ -315,3 +315,51 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .js .phase > *, .rail-dot, .rail-dot::after { transition: none; }
 }
+
+/* ===================== DATA CHARTS (real numbers) ===================== */
+/* Comparison bars: one row per measure, one bar per event. Widths are set inline. */
+.vz-chart { display: grid; gap: 18px; align-content: center; height: 100%; }
+.vz-legend { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 4px; font-size: 12px; color: var(--paper-soft); }
+.vz-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.vz-legend i { width: 10px; height: 10px; border-radius: 2px; }
+.vz-group-label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--paper); }
+.vz-bars { display: grid; gap: 4px; }
+.vz-b { display: grid; grid-template-columns: minmax(0, 1fr) 3em; align-items: center; gap: 10px; }
+.vz-b > i { display: block; height: 10px; min-width: 2px; border-radius: 999px; }
+.vz-b > b { font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--paper); text-align: right; }
+.c-tbbq { background: var(--berry-bright); }
+.c-slush { background: rgba(255, 255, 255, 0.75); }
+.c-ws { background: rgba(255, 255, 255, 0.28); }
+
+/* Single-series ranking bars */
+.vz-rankbars { display: grid; gap: 12px; align-content: center; height: 100%; }
+.vz-rb { display: grid; grid-template-columns: 11em minmax(0, 1fr) 3em; align-items: center; gap: 12px; font-size: 13px; color: var(--paper-soft); }
+.vz-rb i { display: block; height: 12px; min-width: 2px; border-radius: 999px; background: rgba(255, 255, 255, 0.28); }
+.vz-rb.hl i { background: var(--berry-bright); }
+.vz-rb.hl span { color: var(--paper); }
+.vz-rb b { font-weight: 600; color: var(--paper); text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Prospect table */
+.vz-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.vz-table th { padding: 0 8px 10px 0; text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--paper-soft); border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+.vz-table td { padding: 10px 8px 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); color: var(--paper-soft); vertical-align: top; }
+.vz-table td:first-child { color: var(--paper); font-weight: 600; }
+.vz-table tr:last-child td { border-bottom: 0; }
+.vz-table .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: rgba(224, 70, 111, 0.18); color: #F4A6BD; }
+.visual-frame--auto { aspect-ratio: auto; }
+
+/* ===================== METHOD (light) ===================== */
+.method { padding: clamp(72px, 10vw, 120px) 0; background: var(--mist); }
+.method h2 { margin: 0 0 40px; max-width: 16em; font-size: clamp(32px, 4.4vw, 56px); font-weight: 800; line-height: 1.02; letter-spacing: -0.04em; }
+.method-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 0; padding: 0; list-style: none; counter-reset: m; }
+.method-steps li { counter-increment: m; padding-top: 18px; border-top: 2px solid var(--ink); }
+.method-steps li::before { content: "0" counter(m); display: block; margin-bottom: 14px; font-family: var(--serif); font-style: italic; font-size: 30px; line-height: 1; color: var(--berry); }
+.method-steps h3 { margin: 0 0 8px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+.method-steps p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+.section-break { display: block; margin: 0 0 12px; font-size: clamp(32px, 4.4vw, 56px); font-weight: 800; line-height: 1.02; letter-spacing: -0.04em; color: var(--paper); }
+.section-break-lede { max-width: 38em; margin: 0 0 clamp(56px, 7vw, 88px); color: var(--paper-soft); font-size: 18px; }
+@media (max-width: 900px) { .method-steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) {
+  .method-steps { grid-template-columns: 1fr; }
+  .vz-rb { grid-template-columns: 8.5em minmax(0, 1fr) 2.6em; }
+}

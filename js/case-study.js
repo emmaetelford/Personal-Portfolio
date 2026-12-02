@@ -1,9 +1,7 @@
 /* Case study progress rail.
    The white line fills downward as you scroll. A dot lights when the fill
    reaches it, and that phase fades in. Works for any number of phases. */
-(function () {
-  var journey = document.querySelector('.journey');
-  if (!journey) return;
+document.querySelectorAll('.journey').forEach(function (journey) {
   var rail = journey.querySelector('.rail');
   var track = rail.querySelector('.rail-track');
   var fill = rail.querySelector('.rail-fill');
@@ -52,4 +50,4 @@
   window.addEventListener('resize', place);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
   place();
-})();
+});
