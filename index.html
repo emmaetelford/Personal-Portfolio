@@ -31,8 +31,7 @@
       --paper: #EDF1F5;
       --paper-soft: #97A2AD;
 
-      /* Blush: a pale pink section background. Wine: deep burgundy, used for the Selected work cards */
-      --blush-bg: #F2E6EA;
+      /* Wine: deep burgundy, used only for the Selected work cards */
       --wine: #3A0F1E;
       --wine-line: rgba(255, 255, 255, 0.16);
       --blush: #F4A6BD;
@@ -107,7 +106,6 @@
     .band--mist { background: var(--mist); color: var(--ink); }
     .band--frost { background: var(--frost); color: var(--ink); }
     .band--night { background: var(--night); color: var(--paper); }
-    .band--blush { background: var(--blush-bg); color: var(--ink); }
 
     /* ===================== HERO (full-window image) ===================== */
     /* IMAGE: images/hero.jpg. A light gradient sits over the left side so the text stays readable. */
@@ -481,7 +479,7 @@
     #specifics .case-tag, #specifics .case-text { color: var(--ink-soft); }
     #specifics .case-stat { color: var(--berry); }
 
-    /* ===================== SELECTED WORK (blush, with wine cards) ===================== */
+    /* ===================== SELECTED WORK (mist, with wine cards) ===================== */
     #selected-work .work-intro { color: var(--ink-soft); }
     #selected-work .work-card { background: var(--wine); border: 0; }
     #selected-work .work-card:hover { background: #4A1428; box-shadow: 0 18px 40px rgba(58, 15, 30, 0.25); }
@@ -882,10 +880,10 @@
       </div>
     </section>
 
-    <!-- ===================== SELECTED WORK (blush, with wine cards) ===================== -->
+    <!-- ===================== SELECTED WORK (mist, with wine cards) ===================== -->
     <!-- Full case studies, start to finish. Each card links to work-in-progress.html for now.
          When a case study is ready, point its link at the new page instead. -->
-    <section class="band band--blush" id="selected-work">
+    <section class="band band--mist" id="selected-work">
       <div class="wrap">
         <p class="eyebrow">Selected work</p>
         <h2 class="section-title">Three projects, <span class="accent berry">start</span> to finish.</h2>
@@ -922,8 +920,8 @@
 
     <!-- FUTURE: Full experience timeline section goes here -->
 
-    <!-- ===================== PEOPLE (mist) ===================== -->
-    <section class="band band--mist" id="people">
+    <!-- ===================== PEOPLE (frost) ===================== -->
+    <section class="band band--frost" id="people">
       <div class="wrap">
         <p class="eyebrow">People</p>
         <h2 class="section-title">The people behind the <span class="accent berry">work</span>.</h2>
